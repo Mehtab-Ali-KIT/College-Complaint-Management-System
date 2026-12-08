@@ -133,10 +133,10 @@ function StaffDashboard() {
             <Navbar activeTab="staff-assigned" />
             <Toast toast={toast} onClose={() => setToast(null)} />
 
-            <div className="container-fluid px-4 mt-4 max-w-7xl mx-auto" style={{ maxWidth: "1280px" }}>
+            <div className="container-fluid px-3 px-sm-4 mt-3 mt-sm-4 max-w-7xl mx-auto" style={{ maxWidth: "1280px" }}>
                 {/* Header Banner */}
                 <div
-                    className="p-4 p-md-5 rounded-4 text-white mb-4 position-relative overflow-hidden shadow-sm"
+                    className="p-3 p-sm-4 p-md-5 rounded-4 text-white mb-4 position-relative overflow-hidden shadow-sm"
                     style={{
                         background: "linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%)"
                     }}
@@ -144,11 +144,11 @@ function StaffDashboard() {
                     <div className="row align-items-center position-relative" style={{ zIndex: 1 }}>
                         <div className="col-lg-8">
                             <div className="d-flex align-items-center gap-2 mb-2">
-                                <span className="badge bg-white text-primary fw-bold px-3 py-1.5 rounded-pill shadow-sm">
+                                <span className="badge bg-white text-primary fw-bold px-3 py-1 rounded-pill shadow-sm">
                                     <Wrench size={14} className="me-1" /> Staff Technician Portal
                                 </span>
                             </div>
-                            <h2 className="display-6 fw-bold mb-2">Staff Operations Dashboard</h2>
+                            <h2 className="fs-2 fw-bold mb-2">Staff Operations Dashboard</h2>
                             <p className="lead mb-0 text-white-50 fs-6">
                                 Review assigned student complaints, record inspection progress, and log resolutions.
                             </p>
@@ -157,58 +157,58 @@ function StaffDashboard() {
                 </div>
 
                 {/* KPI Stat Cards */}
-                <div className="row g-3 mb-4">
+                <div className="row g-2 g-sm-3 mb-4">
                     <div className="col-6 col-md-3">
-                        <div className="stat-card" style={{ "--card-accent": "#0284c7" }}>
-                            <div className="d-flex justify-content-between align-items-center">
-                                <div>
+                        <div className="stat-card h-100" style={{ "--card-accent": "#0284c7" }}>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                                <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Total Tasks</p>
                                     <h3 className="fw-bold text-dark mb-0">{totalAssigned}</h3>
                                 </div>
                                 <div className="stat-icon" style={{ backgroundColor: "#e0f2fe", color: "#0369a1" }}>
-                                    <CheckSquare size={22} />
+                                    <CheckSquare size={20} />
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div className="col-6 col-md-3">
-                        <div className="stat-card" style={{ "--card-accent": "#f59e0b" }}>
-                            <div className="d-flex justify-content-between align-items-center">
-                                <div>
+                        <div className="stat-card h-100" style={{ "--card-accent": "#f59e0b" }}>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                                <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Pending Action</p>
                                     <h3 className="fw-bold text-warning mb-0">{pendingCount}</h3>
                                 </div>
                                 <div className="stat-icon" style={{ backgroundColor: "#fef3c7", color: "#d97706" }}>
-                                    <Clock size={22} />
+                                    <Clock size={20} />
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div className="col-6 col-md-3">
-                        <div className="stat-card" style={{ "--card-accent": "#6366f1" }}>
-                            <div className="d-flex justify-content-between align-items-center">
-                                <div>
+                        <div className="stat-card h-100" style={{ "--card-accent": "#6366f1" }}>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                                <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">In Progress</p>
-                                    <h3 className="fw-bold" style={{ color: "#4f46e5" }}>{inProgressCount}</h3>
+                                    <h3 className="fw-bold mb-0" style={{ color: "#4f46e5" }}>{inProgressCount}</h3>
                                 </div>
                                 <div className="stat-icon" style={{ backgroundColor: "#e0e7ff", color: "#4f46e5" }}>
-                                    <AlertCircle size={22} />
+                                    <AlertCircle size={20} />
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div className="col-6 col-md-3">
-                        <div className="stat-card" style={{ "--card-accent": "#10b981" }}>
-                            <div className="d-flex justify-content-between align-items-center">
-                                <div>
+                        <div className="stat-card h-100" style={{ "--card-accent": "#10b981" }}>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                                <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Resolved</p>
                                     <h3 className="fw-bold text-success mb-0">{resolvedCount}</h3>
                                 </div>
                                 <div className="stat-icon" style={{ backgroundColor: "#d1fae5", color: "#059669" }}>
-                                    <CheckCircle2 size={22} />
+                                    <CheckCircle2 size={20} />
                                 </div>
                             </div>
                         </div>
@@ -232,7 +232,7 @@ function StaffDashboard() {
                         </div>
 
                         <div className="col-md-7">
-                            <div className="d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
+                            <div className="filter-scroll-row justify-content-md-end align-items-center">
                                 {["All", "Assigned", "In Progress", "Resolved"].map(status => (
                                     <button
                                         key={status}
@@ -243,7 +243,7 @@ function StaffDashboard() {
                                         {status}
                                     </button>
                                 ))}
-                                <button className="btn btn-sm btn-outline-custom p-1.5 ms-2" onClick={fetchAssignments} title="Refresh">
+                                <button className="btn btn-sm btn-outline-custom p-2 ms-1" onClick={fetchAssignments} title="Refresh">
                                     <RefreshCw size={15} className={loading ? "spin" : ""} />
                                 </button>
                             </div>
@@ -252,8 +252,8 @@ function StaffDashboard() {
                 </div>
 
                 {/* Assigned Complaints Table */}
-                <div className="custom-card p-4">
-                    <div className="d-flex justify-content-between align-items-center mb-3 border-bottom pb-3">
+                <div className="custom-card p-3 p-sm-4">
+                    <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 border-bottom pb-3">
                         <h5 className="fw-bold text-dark mb-0">Assigned Tasks Directory</h5>
                         <span className="badge bg-primary-light text-primary fw-bold" style={{ fontSize: "0.8rem" }}>
                             {filteredAssignments.length} Tasks
@@ -266,92 +266,139 @@ function StaffDashboard() {
                             <p className="text-muted small mt-2">Loading assigned tasks...</p>
                         </div>
                     ) : filteredAssignments.length === 0 ? (
-                        <div className="text-center py-5 bg-light rounded-3 border">
+                        <div className="text-center py-5 px-3 bg-light rounded-3 border">
                             <FileText size={44} className="text-muted mb-2" />
                             <h5>No assigned tasks found</h5>
                             <p className="text-muted small mb-0">You currently have no complaints matching this filter.</p>
                         </div>
                     ) : (
-                        <div className="table-responsive">
-                            <table className="table-custom">
-                                <thead>
-                                    <tr>
-                                        <th>Complaint ID</th>
-                                        <th>Student</th>
-                                        <th>Subject & Category</th>
-                                        <th>Priority</th>
-                                        <th>Status</th>
-                                        <th>Assigned On</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {filteredAssignments.map(item => {
-                                        const complaint = item.complaint || {};
-                                        return (
-                                            <tr key={item._id}>
-                                                <td>
-                                                    <span className="fw-bold text-dark">{complaint.complaintId || "N/A"}</span>
-                                                </td>
-                                                <td>
-                                                    <div className="fw-semibold text-dark">{complaint.student?.name || "Student"}</div>
-                                                    <div className="text-muted small">{complaint.student?.email || "N/A"}</div>
-                                                </td>
-                                                <td>
-                                                    <div className="fw-semibold text-dark text-truncate" style={{ maxWidth: "240px" }}>
-                                                        {complaint.subject || "No Subject"}
-                                                    </div>
-                                                    <span className="badge bg-light text-muted border py-0.5 px-2 mt-0.5" style={{ fontSize: "0.7rem" }}>
-                                                        {complaint.category?.name || "General"}
-                                                    </span>
-                                                </td>
-                                                <td>
-                                                    <PriorityBadge priority={complaint.priority} />
-                                                </td>
-                                                <td>
-                                                    <StatusBadge status={complaint.status} />
-                                                </td>
-                                                <td className="text-muted small">
-                                                    {item.assignedAt ? new Date(item.assignedAt).toLocaleDateString() : "N/A"}
-                                                </td>
-                                                <td>
-                                                    <div className="d-flex align-items-center gap-1.5">
-                                                        <Link
-                                                            to={`/staff/complaint/${complaint._id}`}
-                                                            className="btn btn-sm btn-outline-custom p-1.5"
-                                                            title="View Details"
-                                                        >
-                                                            <Eye size={15} />
-                                                        </Link>
-                                                        <button
-                                                            className="btn btn-sm btn-primary-custom px-2.5 py-1"
-                                                            style={{ fontSize: "0.78rem" }}
-                                                            onClick={() => {
-                                                                setSelectedComplaint(complaint);
-                                                                setModalStatus(complaint.status === "Assigned" ? "In Progress" : complaint.status);
-                                                                setResolutionNotes(complaint.resolutionNotes || "");
-                                                                setShowUpdateModal(true);
-                                                            }}
-                                                        >
-                                                            <Edit3 size={13} /> Update Status
-                                                        </button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
-                        </div>
+                        <>
+                            {/* Mobile Card List */}
+                            <div className="d-md-none d-flex flex-column gap-3">
+                                {filteredAssignments.map(item => {
+                                    const complaint = item.complaint || {};
+                                    return (
+                                        <div key={item._id} className="mobile-complaint-card">
+                                            <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                                <span className="fw-bold text-primary small">{complaint.complaintId || "N/A"}</span>
+                                                <StatusBadge status={complaint.status} />
+                                            </div>
+                                            <div className="fw-semibold text-dark mb-1">{complaint.subject || "No Subject"}</div>
+                                            <div className="text-muted small mb-2">
+                                                Student: {complaint.student?.name || "Student"} • {item.assignedAt ? new Date(item.assignedAt).toLocaleDateString() : "N/A"}
+                                            </div>
+                                            <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                                <span className="badge bg-light text-dark border">
+                                                    {complaint.category?.name || "General"}
+                                                </span>
+                                                <PriorityBadge priority={complaint.priority} />
+                                            </div>
+                                            <div className="d-flex gap-2 pt-2 border-top">
+                                                <Link
+                                                    to={`/staff/complaint/${complaint._id}`}
+                                                    className="btn btn-sm btn-outline-custom flex-fill justify-content-center"
+                                                >
+                                                    <Eye size={15} /> View
+                                                </Link>
+                                                <button
+                                                    className="btn btn-sm btn-primary-custom flex-fill justify-content-center"
+                                                    onClick={() => {
+                                                        setSelectedComplaint(complaint);
+                                                        setModalStatus(complaint.status === "Assigned" ? "In Progress" : complaint.status);
+                                                        setResolutionNotes(complaint.resolutionNotes || "");
+                                                        setShowUpdateModal(true);
+                                                    }}
+                                                >
+                                                    <Edit3 size={13} /> Update
+                                                </button>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+
+                            {/* Desktop Table */}
+                            <div className="d-none d-md-block table-responsive">
+                                <table className="table-custom">
+                                    <thead>
+                                        <tr>
+                                            <th>Complaint ID</th>
+                                            <th>Student</th>
+                                            <th>Subject & Category</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                            <th>Assigned On</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {filteredAssignments.map(item => {
+                                            const complaint = item.complaint || {};
+                                            return (
+                                                <tr key={item._id}>
+                                                    <td>
+                                                        <span className="fw-bold text-dark">{complaint.complaintId || "N/A"}</span>
+                                                    </td>
+                                                    <td>
+                                                        <div className="fw-semibold text-dark">{complaint.student?.name || "Student"}</div>
+                                                        <div className="text-muted small">{complaint.student?.email || "N/A"}</div>
+                                                    </td>
+                                                    <td>
+                                                        <div className="fw-semibold text-dark text-truncate" style={{ maxWidth: "240px" }}>
+                                                            {complaint.subject || "No Subject"}
+                                                        </div>
+                                                        <span className="badge bg-light text-muted border py-1 px-2 mt-1" style={{ fontSize: "0.7rem" }}>
+                                                            {complaint.category?.name || "General"}
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <PriorityBadge priority={complaint.priority} />
+                                                    </td>
+                                                    <td>
+                                                        <StatusBadge status={complaint.status} />
+                                                    </td>
+                                                    <td className="text-muted small">
+                                                        {item.assignedAt ? new Date(item.assignedAt).toLocaleDateString() : "N/A"}
+                                                    </td>
+                                                    <td>
+                                                        <div className="d-flex align-items-center gap-2">
+                                                            <Link
+                                                                to={`/staff/complaint/${complaint._id}`}
+                                                                className="btn btn-sm btn-outline-custom p-2"
+                                                                title="View Details"
+                                                            >
+                                                                <Eye size={15} />
+                                                            </Link>
+                                                            <button
+                                                                className="btn btn-sm btn-primary-custom px-2 py-1"
+                                                                style={{ fontSize: "0.78rem" }}
+                                                                onClick={() => {
+                                                                    setSelectedComplaint(complaint);
+                                                                    setModalStatus(complaint.status === "Assigned" ? "In Progress" : complaint.status);
+                                                                    setResolutionNotes(complaint.resolutionNotes || "");
+                                                                    setShowUpdateModal(true);
+                                                                }}
+                                                            >
+                                                                <Edit3 size={13} /> Update Status
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </>
                     )}
                 </div>
             </div>
 
             {/* Quick Status Modal */}
             {showUpdateModal && selectedComplaint && (
-                <div className="modal d-block" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
+                <div className="modal d-block overflow-auto py-3" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
                     <div className="modal-dialog modal-dialog-centered">
-                        <div className="modal-content rounded-4 border-0 shadow-lg p-3">
+                        <div className="modal-content rounded-4 border-0 shadow-lg p-2 p-sm-3">
                             <div className="modal-header border-0 pb-0">
                                 <h5 className="modal-title fw-bold text-dark">Update Complaint Work Status</h5>
                                 <button className="btn-close" onClick={() => setShowUpdateModal(false)}></button>
@@ -387,7 +434,7 @@ function StaffDashboard() {
                                         ></textarea>
                                     </div>
                                 </div>
-                                <div className="modal-footer border-0 pt-0">
+                                <div className="modal-footer border-0 pt-0 flex-wrap gap-2">
                                     <button type="button" className="btn btn-outline-custom" onClick={() => setShowUpdateModal(false)}>
                                         Cancel
                                     </button>

@@ -149,54 +149,54 @@ function ComplaintDetails() {
             <Navbar activeTab="my-complaints" />
             <Toast toast={toast} onClose={() => setToast(null)} />
 
-            <div className="container px-4 mt-4 max-w-7xl mx-auto" style={{ maxWidth: "1000px" }}>
+            <div className="container px-3 px-sm-4 mt-3 mt-sm-4 max-w-7xl mx-auto" style={{ maxWidth: "1000px" }}>
                 <Link to="/student/complaints" className="btn btn-sm btn-outline-custom mb-3">
                     <ArrowLeft size={16} /> Back to My Complaints
                 </Link>
 
                 {/* Complaint Header Card */}
-                <div className="custom-card p-4 mb-4">
+                <div className="custom-card p-3 p-sm-4 mb-4">
                     <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 border-bottom pb-3 mb-3">
-                        <div>
-                            <div className="d-flex align-items-center gap-2 mb-1">
+                        <div className="min-w-0">
+                            <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
                                 <span className="fw-bold text-primary">{complaint.complaintId}</span>
                                 <PriorityBadge priority={complaint.priority} />
                             </div>
-                            <h3 className="fw-bold text-dark mb-0">{complaint.subject}</h3>
+                            <h3 className="fw-bold text-dark mb-0 fs-4 fs-md-3 text-break">{complaint.subject}</h3>
                         </div>
-                        <div>
+                        <div className="flex-shrink-0">
                             <StatusBadge status={complaint.status} />
                         </div>
                     </div>
 
                     <div className="row g-3 text-muted small">
-                        <div className="col-sm-4">
+                        <div className="col-12 col-sm-4">
                             <span className="d-block text-uppercase fw-semibold text-secondary" style={{ fontSize: "0.7rem" }}>Category</span>
                             <span className="fw-semibold text-dark fs-6">{complaint.category?.name || "General"}</span>
                         </div>
-                        <div className="col-sm-4">
+                        <div className="col-12 col-sm-4">
                             <span className="d-block text-uppercase fw-semibold text-secondary" style={{ fontSize: "0.7rem" }}>Submitted Date</span>
                             <span className="fw-semibold text-dark fs-6">{new Date(complaint.createdAt).toLocaleString()}</span>
                         </div>
-                        <div className="col-sm-4">
+                        <div className="col-12 col-sm-4">
                             <span className="d-block text-uppercase fw-semibold text-secondary" style={{ fontSize: "0.7rem" }}>Last Update</span>
                             <span className="fw-semibold text-dark fs-6">{new Date(complaint.updatedAt).toLocaleString()}</span>
                         </div>
                     </div>
                 </div>
 
-                <div className="row g-4">
+                <div className="row g-3 g-md-4">
                     {/* Left Side: Description & Progress Timeline */}
                     <div className="col-lg-7">
-                        <div className="custom-card p-4 mb-4">
+                        <div className="custom-card p-3 p-sm-4 mb-4">
                             <h5 className="fw-bold text-dark mb-3">Submitted Description</h5>
-                            <div className="p-3 bg-light rounded-3 border text-dark lead fs-6 lh-base">
+                            <div className="p-3 bg-light rounded-3 border text-dark lead fs-6 lh-base text-break">
                                 {complaint.description}
                             </div>
                         </div>
 
                         {/* Progress Timeline */}
-                        <div className="custom-card p-4 mb-4">
+                        <div className="custom-card p-3 p-sm-4 mb-4">
                             <h5 className="fw-bold text-dark mb-3">Live Status Progress</h5>
                             <div className="timeline">
                                 <div className="timeline-item">
@@ -229,7 +229,7 @@ function ComplaintDetails() {
                                         {isResolved ? "Issue Resolved" : `Current Status: ${complaint.status}`}
                                     </div>
                                     {complaint.resolutionNotes && (
-                                        <div className="p-3 bg-success-subtle text-success-emphasis rounded-3 border border-success-subtle small mt-2">
+                                        <div className="p-3 bg-success-subtle text-success-emphasis rounded-3 border border-success-subtle small mt-2 text-break">
                                             <div className="fw-bold mb-1">Official Resolution Note:</div>
                                             <div>{complaint.resolutionNotes}</div>
                                         </div>
@@ -243,27 +243,27 @@ function ComplaintDetails() {
                     <div className="col-lg-5">
                         {/* Assigned Staff Card */}
                         {assignment?.assignedTo && (
-                            <div className="custom-card p-4 mb-4">
+                            <div className="custom-card p-3 p-sm-4 mb-4">
                                 <h6 className="fw-bold text-dark mb-3">Assigned Staff Supervisor</h6>
                                 <div className="d-flex align-items-center gap-3 mb-2">
-                                    <div className="brand-icon-box" style={{ width: "42px", height: "42px", borderRadius: "50%" }}>
+                                    <div className="brand-icon-box flex-shrink-0" style={{ width: "42px", height: "42px", borderRadius: "50%" }}>
                                         <User size={20} />
                                     </div>
-                                    <div>
-                                        <div className="fw-bold text-dark">{assignment.assignedTo.name}</div>
+                                    <div className="min-w-0">
+                                        <div className="fw-bold text-dark text-truncate">{assignment.assignedTo.name}</div>
                                         <span className="badge bg-primary-light text-primary" style={{ fontSize: "0.7rem" }}>
                                             Assigned Staff
                                         </span>
                                     </div>
                                 </div>
-                                <div className="d-flex flex-column gap-1.5 text-muted small mt-2">
-                                    <div className="d-flex align-items-center gap-2">
-                                        <Mail size={14} className="text-primary" />
-                                        <span>{assignment.assignedTo.email}</span>
+                                <div className="d-flex flex-column gap-2 text-muted small mt-2">
+                                    <div className="d-flex align-items-center gap-2 min-w-0">
+                                        <Mail size={14} className="text-primary flex-shrink-0" />
+                                        <span className="text-break">{assignment.assignedTo.email}</span>
                                     </div>
                                     {assignment.assignedTo.phone && (
                                         <div className="d-flex align-items-center gap-2">
-                                            <Phone size={14} className="text-success" />
+                                            <Phone size={14} className="text-success flex-shrink-0" />
                                             <span>{assignment.assignedTo.phone}</span>
                                         </div>
                                     )}
@@ -273,7 +273,7 @@ function ComplaintDetails() {
 
                         {/* Interactive Student 5-Star Feedback Widget (when resolved) */}
                         {isResolved ? (
-                            <div className="custom-card p-4 border-success">
+                            <div className="custom-card p-3 p-sm-4 border-success">
                                 <h5 className="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
                                     <Star size={18} className="text-warning" fill="#f59e0b" /> Rate Resolution Experience
                                 </h5>

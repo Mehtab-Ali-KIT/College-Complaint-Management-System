@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ShieldAlert, Mail, Lock, LogIn, Sparkles, UserCheck, ShieldCheck, Wrench } from "lucide-react";
+import { ShieldAlert, Mail, Lock, LogIn, Sparkles, UserCheck, ShieldCheck, Wrench, Eye, EyeOff, Clock, CheckCircle2 } from "lucide-react";
 import { Toast } from "../components/Toast";
 
 function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const [toast, setToast] = useState(null);
     const [loading, setLoading] = useState(false);
 
@@ -66,102 +67,175 @@ function Login() {
         <div className="auth-wrapper">
             <Toast toast={toast} onClose={() => setToast(null)} />
 
-            <div className="auth-card animate-fade-in">
-                {/* Header */}
-                <div className="text-center mb-4">
-                    <div className="d-inline-flex align-items-center justify-content-center brand-icon-box mb-3" style={{ width: "52px", height: "52px", borderRadius: "14px" }}>
-                        <ShieldAlert size={28} />
-                    </div>
-                    <h3 className="fw-bold text-dark mb-1">Welcome Back</h3>
-                    <p className="text-muted small">Sign in to College Complaint Management Portal</p>
-                </div>
+            <div className="auth-shell animate-fade-in">
+                {/* Laptop / Desktop Showcase Panel (hidden on mobile/tablet) */}
+                <aside className="auth-showcase">
+                    <div>
+                        <div className="d-flex align-items-center gap-3 mb-4">
+                            <div className="brand-icon-box" style={{ width: "46px", height: "46px", borderRadius: "13px" }}>
+                                <ShieldAlert size={24} />
+                            </div>
+                            <div>
+                                <div className="fw-bold fs-5 lh-1 text-white">EduGrievance</div>
+                                <span style={{ fontSize: "0.78rem", color: "#cbd5e1" }}>Campus Complaint Management</span>
+                            </div>
+                        </div>
 
-                {/* Quick Demo Fill Buttons */}
-                <div className="p-3 mb-4 rounded-3 border bg-light">
-                    <div className="d-flex align-items-center justify-content-between mb-2">
-                        <span className="small fw-semibold text-secondary d-flex align-items-center gap-1">
-                            <Sparkles size={14} className="text-warning" /> Demo Accounts
-                        </span>
-                        <span className="badge bg-secondary" style={{ fontSize: "0.65rem" }}>1-Click Fill</span>
+                        <h2 className="fw-bold mb-2" style={{ fontSize: "1.85rem", lineHeight: 1.2 }}>
+                            Resolve Campus Issues Faster &amp; Transparently
+                        </h2>
+                        <p className="mb-4" style={{ color: "#cbd5e1", fontSize: "0.94rem" }}>
+                            One unified portal for students, maintenance staff, and college administrators to report, assign, and track grievances in real time.
+                        </p>
                     </div>
-                    <div className="d-flex gap-2">
-                        <button
-                            type="button"
-                            className="btn btn-sm btn-outline-primary flex-grow-1 d-flex align-items-center justify-content-center gap-1 py-1"
-                            onClick={() => quickFill("student1@college.edu", "student123")}
-                        >
-                            <UserCheck size={13} /> Student
-                        </button>
-                        <button
-                            type="button"
-                            className="btn btn-sm btn-outline-info flex-grow-1 d-flex align-items-center justify-content-center gap-1 py-1"
-                            onClick={() => quickFill("staff1@college.edu", "staff123")}
-                        >
-                            <Wrench size={13} /> Staff
-                        </button>
-                        <button
-                            type="button"
-                            className="btn btn-sm btn-outline-dark flex-grow-1 d-flex align-items-center justify-content-center gap-1 py-1"
-                            onClick={() => quickFill("admin@college.edu", "admin123")}
-                        >
-                            <ShieldCheck size={13} /> Admin
-                        </button>
-                    </div>
-                </div>
 
-                {/* Form */}
-                <form onSubmit={handleLogin}>
-                    <div className="mb-3 text-start">
-                        <label className="form-label small fw-semibold text-secondary">College Email</label>
-                        <div className="position-relative">
-                            <input
-                                type="email"
-                                className="form-control-custom ps-5"
-                                placeholder="name@college.edu"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                required
-                            />
-                            <Mail size={18} className="position-absolute text-muted" style={{ left: "14px", top: "50%", transform: "translateY(-50%)" }} />
+                    <div className="d-flex flex-column gap-3">
+                        <div className="auth-feature-item">
+                            <div className="auth-feature-icon">
+                                <Clock size={18} />
+                            </div>
+                            <div>
+                                <div className="fw-semibold text-white small">Live Status Tracking</div>
+                                <div style={{ fontSize: "0.8rem", color: "#cbd5e1" }}>
+                                    Monitor every step from submission to staff resolution.
+                                </div>
+                            </div>
+                        </div>
+                        <div className="auth-feature-item">
+                            <div className="auth-feature-icon">
+                                <UserCheck size={18} />
+                            </div>
+                            <div>
+                                <div className="fw-semibold text-white small">Smart Role Dashboards</div>
+                                <div style={{ fontSize: "0.8rem", color: "#cbd5e1" }}>
+                                    Dedicated workflows for Students, Technicians, and Admins.
+                                </div>
+                            </div>
+                        </div>
+                        <div className="auth-feature-item">
+                            <div className="auth-feature-icon">
+                                <CheckCircle2 size={18} />
+                            </div>
+                            <div>
+                                <div className="fw-semibold text-white small">Verified Feedback Loop</div>
+                                <div style={{ fontSize: "0.8rem", color: "#cbd5e1" }}>
+                                    Rate completed resolutions to keep campus service quality high.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                {/* Sign In Card (adapts cleanly on mobile, tablet, and laptop) */}
+                <div className="auth-card">
+                    {/* Header */}
+                    <div className="text-center mb-3 mb-sm-4">
+                        <div className="d-inline-flex d-lg-none align-items-center justify-content-center brand-icon-box mb-3" style={{ width: "50px", height: "50px", borderRadius: "14px" }}>
+                            <ShieldAlert size={26} />
+                        </div>
+                        <h3 className="fw-bold text-dark mb-1">Welcome Back</h3>
+                        <p className="text-muted small mb-0">Sign in to College Complaint Management Portal</p>
+                    </div>
+
+                    {/* Quick Demo Fill Buttons */}
+                    <div className="p-2 p-sm-3 mb-3 mb-sm-4 rounded-3 border bg-light">
+                        <div className="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <span className="small fw-semibold text-secondary d-flex align-items-center gap-1">
+                                <Sparkles size={14} className="text-warning flex-shrink-0" /> Demo Accounts
+                            </span>
+                            <span className="badge bg-secondary" style={{ fontSize: "0.65rem" }}>1-Click Fill</span>
+                        </div>
+                        <div className="auth-demo-grid">
+                            <button
+                                type="button"
+                                className="btn btn-sm btn-outline-primary auth-demo-btn d-flex align-items-center justify-content-center gap-1"
+                                onClick={() => quickFill("student1@college.edu", "student123")}
+                            >
+                                <UserCheck size={13} /> Student
+                            </button>
+                            <button
+                                type="button"
+                                className="btn btn-sm btn-outline-info auth-demo-btn d-flex align-items-center justify-content-center gap-1"
+                                onClick={() => quickFill("staff1@college.edu", "staff123")}
+                            >
+                                <Wrench size={13} /> Staff
+                            </button>
+                            <button
+                                type="button"
+                                className="btn btn-sm btn-outline-dark auth-demo-btn d-flex align-items-center justify-content-center gap-1"
+                                onClick={() => quickFill("admin@college.edu", "admin123")}
+                            >
+                                <ShieldCheck size={13} /> Admin
+                            </button>
                         </div>
                     </div>
 
-                    <div className="mb-4 text-start">
-                        <label className="form-label small fw-semibold text-secondary">Password</label>
-                        <div className="position-relative">
-                            <input
-                                type="password"
-                                className="form-control-custom ps-5"
-                                placeholder="••••••••"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                required
-                            />
-                            <Lock size={18} className="position-absolute text-muted" style={{ left: "14px", top: "50%", transform: "translateY(-50%)" }} />
+                    {/* Form */}
+                    <form onSubmit={handleLogin}>
+                        <div className="mb-3 text-start">
+                            <label htmlFor="login-email" className="form-label small fw-semibold text-secondary">College Email</label>
+                            <div className="position-relative">
+                                <input
+                                    id="login-email"
+                                    type="email"
+                                    autoComplete="email"
+                                    className="form-control-custom ps-5"
+                                    placeholder="name@college.edu"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    required
+                                />
+                                <Mail size={18} className="position-absolute text-muted" style={{ left: "14px", top: "50%", transform: "translateY(-50%)" }} />
+                            </div>
                         </div>
-                    </div>
 
-                    <button
-                        type="submit"
-                        className="btn btn-primary-custom w-100 justify-content-center py-2.5 mb-3"
-                        disabled={loading}
-                    >
-                        {loading ? (
-                            <span className="spinner-border spinner-border-sm" role="status"></span>
-                        ) : (
-                            <>
-                                <LogIn size={18} /> Sign In
-                            </>
-                        )}
-                    </button>
-                </form>
+                        <div className="mb-4 text-start">
+                            <label htmlFor="login-password" className="form-label small fw-semibold text-secondary">Password</label>
+                            <div className="position-relative">
+                                <input
+                                    id="login-password"
+                                    type={showPassword ? "text" : "password"}
+                                    autoComplete="current-password"
+                                    className="form-control-custom ps-5 pe-5"
+                                    placeholder="••••••••"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    required
+                                />
+                                <Lock size={18} className="position-absolute text-muted" style={{ left: "14px", top: "50%", transform: "translateY(-50%)" }} />
+                                <button
+                                    type="button"
+                                    className="auth-password-toggle"
+                                    onClick={() => setShowPassword(prev => !prev)}
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                >
+                                    {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                                </button>
+                            </div>
+                        </div>
 
-                <p className="text-center small text-muted mb-0">
-                    Don't have an account?{" "}
-                    <Link to="/register" className="fw-semibold text-primary text-decoration-none">
-                        Register Student Account
-                    </Link>
-                </p>
+                        <button
+                            type="submit"
+                            className="btn btn-primary-custom auth-submit-btn w-100 justify-content-center mb-3"
+                            disabled={loading}
+                        >
+                            {loading ? (
+                                <span className="spinner-border spinner-border-sm" role="status"></span>
+                            ) : (
+                                <>
+                                    <LogIn size={18} /> Sign In
+                                </>
+                            )}
+                        </button>
+                    </form>
+
+                    <p className="text-center small text-muted mb-0">
+                        Don't have an account?{" "}
+                        <Link to="/register" className="fw-semibold text-primary text-decoration-none d-inline-block">
+                            Register Student Account
+                        </Link>
+                    </p>
+                </div>
             </div>
         </div>
     );

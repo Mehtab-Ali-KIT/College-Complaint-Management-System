@@ -90,13 +90,13 @@ function SubmitComplaint() {
             <Navbar activeTab="dashboard" />
             <Toast toast={toast} onClose={() => setToast(null)} />
 
-            <div className="container px-4 mt-4" style={{ maxWidth: "800px" }}>
+            <div className="container px-3 px-sm-4 mt-3 mt-sm-4" style={{ maxWidth: "800px" }}>
                 {/* Back Link */}
                 <Link to="/student/dashboard" className="btn btn-sm btn-outline-custom mb-3">
                     <ArrowLeft size={16} /> Back to Dashboard
                 </Link>
 
-                <div className="custom-card p-4 p-md-5">
+                <div className="custom-card p-3 p-sm-4 p-md-5">
                     <div className="border-bottom pb-3 mb-4">
                         <h3 className="fw-bold text-dark mb-1">Submit New Complaint</h3>
                         <p className="text-muted small mb-0">
@@ -107,7 +107,7 @@ function SubmitComplaint() {
                     <form onSubmit={handleSubmit}>
                         {/* Category Selector */}
                         <div className="mb-4">
-                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-1.5">
+                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-2">
                                 <Layers size={16} className="text-primary" /> Complaint Category *
                             </label>
                             <select
@@ -127,10 +127,10 @@ function SubmitComplaint() {
 
                         {/* Priority Selector */}
                         <div className="mb-4">
-                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-1.5">
+                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-2">
                                 <AlertTriangle size={16} className="text-warning" /> Priority Level
                             </label>
-                            <div className="d-flex gap-3">
+                            <div className="d-flex flex-column flex-sm-row gap-2 gap-sm-3">
                                 {["Low", "Medium", "High"].map((prio) => (
                                     <label
                                         key={prio}
@@ -161,7 +161,7 @@ function SubmitComplaint() {
 
                         {/* Subject */}
                         <div className="mb-4">
-                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-1.5">
+                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-2">
                                 <Tag size={16} className="text-primary" /> Subject / Short Title *
                             </label>
                             <input
@@ -176,7 +176,7 @@ function SubmitComplaint() {
 
                         {/* Description */}
                         <div className="mb-4">
-                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-1.5">
+                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-2">
                                 <AlignLeft size={16} className="text-primary" /> Detailed Description *
                             </label>
                             <textarea
@@ -191,7 +191,7 @@ function SubmitComplaint() {
 
                         {/* Attachment Simulator */}
                         <div className="mb-4">
-                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-1.5">
+                            <label className="form-label fw-semibold text-secondary small d-flex align-items-center gap-2">
                                 <Paperclip size={16} className="text-secondary" /> Attachment / Proof (Optional)
                             </label>
                             <input
@@ -199,17 +199,17 @@ function SubmitComplaint() {
                                 className="form-control-custom"
                                 onChange={(e) => setFileName(e.target.files[0]?.name || "")}
                             />
-                            {fileName && <span className="small text-success mt-1 d-block">Selected: {fileName}</span>}
+                            {fileName && <span className="small text-success mt-1 d-block text-break">Selected: {fileName}</span>}
                         </div>
 
                         {/* Submit Button */}
-                        <div className="d-flex justify-content-end gap-3 pt-3 border-top">
-                            <Link to="/student/dashboard" className="btn btn-outline-custom px-4">
+                        <div className="d-flex flex-column-reverse flex-sm-row justify-content-end gap-2 gap-sm-3 pt-3 border-top">
+                            <Link to="/student/dashboard" className="btn btn-outline-custom justify-content-center px-4">
                                 Cancel
                             </Link>
                             <button
                                 type="submit"
-                                className="btn btn-primary-custom px-4"
+                                className="btn btn-primary-custom justify-content-center px-4"
                                 disabled={loading}
                             >
                                 {loading ? (

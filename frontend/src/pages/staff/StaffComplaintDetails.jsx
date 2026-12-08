@@ -148,55 +148,55 @@ function StaffComplaintDetails() {
             <Navbar activeTab="staff-assigned" />
             <Toast toast={toast} onClose={() => setToast(null)} />
 
-            <div className="container px-4 mt-4 max-w-7xl mx-auto" style={{ maxWidth: "1100px" }}>
+            <div className="container px-3 px-sm-4 mt-3 mt-sm-4 max-w-7xl mx-auto" style={{ maxWidth: "1100px" }}>
                 <Link to="/staff/dashboard" className="btn btn-sm btn-outline-custom mb-3">
                     <ArrowLeft size={16} /> Back to Staff Dashboard
                 </Link>
 
                 {/* Complaint Header */}
-                <div className="custom-card p-4 mb-4">
+                <div className="custom-card p-3 p-sm-4 mb-4">
                     <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 border-bottom pb-3 mb-3">
-                        <div>
-                            <div className="d-flex align-items-center gap-2 mb-1">
+                        <div className="min-w-0">
+                            <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
                                 <span className="fw-bold text-primary">{complaint.complaintId}</span>
                                 <PriorityBadge priority={complaint.priority} />
                             </div>
-                            <h3 className="fw-bold text-dark mb-0">{complaint.subject}</h3>
+                            <h3 className="fw-bold text-dark mb-0 fs-4 fs-md-3 text-break">{complaint.subject}</h3>
                         </div>
-                        <div>
+                        <div className="flex-shrink-0">
                             <StatusBadge status={complaint.status} />
                         </div>
                     </div>
 
                     <div className="row g-3 text-muted small">
-                        <div className="col-sm-4">
+                        <div className="col-12 col-sm-4">
                             <span className="d-block text-uppercase fw-semibold text-secondary" style={{ fontSize: "0.7rem" }}>Category</span>
                             <span className="fw-semibold text-dark fs-6">{complaint.category?.name || "General"}</span>
                         </div>
-                        <div className="col-sm-4">
+                        <div className="col-12 col-sm-4">
                             <span className="d-block text-uppercase fw-semibold text-secondary" style={{ fontSize: "0.7rem" }}>Submitted Date</span>
                             <span className="fw-semibold text-dark fs-6">{new Date(complaint.createdAt).toLocaleString()}</span>
                         </div>
-                        <div className="col-sm-4">
+                        <div className="col-12 col-sm-4">
                             <span className="d-block text-uppercase fw-semibold text-secondary" style={{ fontSize: "0.7rem" }}>Assigned Remarks</span>
-                            <span className="fw-semibold text-dark fs-6">{assignment?.remarks || "None"}</span>
+                            <span className="fw-semibold text-dark fs-6 text-break">{assignment?.remarks || "None"}</span>
                         </div>
                     </div>
                 </div>
 
-                <div className="row g-4">
+                <div className="row g-3 g-md-4">
                     {/* Left Column: Complaint Details & Timeline */}
                     <div className="col-lg-7">
                         {/* Description */}
-                        <div className="custom-card p-4 mb-4">
+                        <div className="custom-card p-3 p-sm-4 mb-4">
                             <h5 className="fw-bold text-dark mb-3">Full Complaint Description</h5>
-                            <div className="p-3 bg-light rounded-3 border text-dark lead fs-6 lh-base">
+                            <div className="p-3 bg-light rounded-3 border text-dark lead fs-6 lh-base text-break">
                                 {complaint.description}
                             </div>
                         </div>
 
                         {/* Progress Timeline */}
-                        <div className="custom-card p-4 mb-4">
+                        <div className="custom-card p-3 p-sm-4 mb-4">
                             <h5 className="fw-bold text-dark mb-3">Resolution Workflow Progress</h5>
                             <div className="timeline">
                                 <div className="timeline-item">
@@ -227,7 +227,7 @@ function StaffComplaintDetails() {
                                         {isResolved ? "Work Completed & Resolved" : "Under Action"}
                                     </div>
                                     {complaint.resolutionNotes && (
-                                        <div className="p-2.5 bg-success-subtle text-success-emphasis rounded-3 border border-success-subtle small mt-1">
+                                        <div className="p-3 bg-success-subtle text-success-emphasis rounded-3 border border-success-subtle small mt-2 text-break">
                                             <strong>Resolution Note:</strong> {complaint.resolutionNotes}
                                         </div>
                                     )}
@@ -237,8 +237,8 @@ function StaffComplaintDetails() {
 
                         {/* Student Feedback if resolved */}
                         {feedback && (
-                            <div className="custom-card p-4 mb-4 border-success">
-                                <h5 className="fw-bold text-success mb-2 d-flex align-items-center gap-1.5">
+                            <div className="custom-card p-3 p-sm-4 mb-4 border-success">
+                                <h5 className="fw-bold text-success mb-2 d-flex align-items-center gap-2">
                                     <Star size={18} fill="#10b981" /> Student Rating
                                 </h5>
                                 <div className="d-flex align-items-center gap-1 mb-2">
@@ -252,7 +252,7 @@ function StaffComplaintDetails() {
                                     ))}
                                     <span className="fw-bold text-dark ms-2">{feedback.rating} / 5</span>
                                 </div>
-                                <p className="text-muted small mb-0">"{feedback.comment || "No comment."}"</p>
+                                <p className="text-muted small mb-0 text-break">"{feedback.comment || "No comment."}"</p>
                             </div>
                         )}
                     </div>
@@ -260,7 +260,7 @@ function StaffComplaintDetails() {
                     {/* Right Column: Status Editor & Student Profile */}
                     <div className="col-lg-5">
                         {/* Status Editor Form */}
-                        <div className="custom-card p-4 mb-4 border-primary">
+                        <div className="custom-card p-3 p-sm-4 mb-4 border-primary">
                             <h5 className="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
                                 <Wrench size={18} className="text-primary" /> Update Work Status
                             </h5>
@@ -294,7 +294,7 @@ function StaffComplaintDetails() {
 
                                 <button
                                     type="submit"
-                                    className="btn btn-primary-custom w-100 justify-content-center py-2.5"
+                                    className="btn btn-primary-custom w-100 justify-content-center py-2"
                                     disabled={updating}
                                 >
                                     {updating ? "Saving Update..." : (
@@ -307,26 +307,26 @@ function StaffComplaintDetails() {
                         </div>
 
                         {/* Student Profile Card */}
-                        <div className="custom-card p-4">
+                        <div className="custom-card p-3 p-sm-4">
                             <h6 className="fw-bold text-dark mb-3">Student Contact Details</h6>
                             <div className="d-flex align-items-center gap-3 mb-3">
-                                <div className="brand-icon-box" style={{ width: "42px", height: "42px", borderRadius: "50%" }}>
+                                <div className="brand-icon-box flex-shrink-0" style={{ width: "42px", height: "42px", borderRadius: "50%" }}>
                                     <User size={20} />
                                 </div>
-                                <div>
-                                    <div className="fw-bold text-dark">{complaint.student?.name || "Student"}</div>
+                                <div className="min-w-0">
+                                    <div className="fw-bold text-dark text-truncate">{complaint.student?.name || "Student"}</div>
                                     <span className="badge bg-primary-light text-primary" style={{ fontSize: "0.7rem" }}>
                                         Complainant
                                     </span>
                                 </div>
                             </div>
                             <div className="d-flex flex-column gap-2 text-muted small">
-                                <div className="d-flex align-items-center gap-2">
-                                    <Mail size={15} className="text-primary" />
-                                    <span>{complaint.student?.email || "N/A"}</span>
+                                <div className="d-flex align-items-center gap-2 min-w-0">
+                                    <Mail size={15} className="text-primary flex-shrink-0" />
+                                    <span className="text-break">{complaint.student?.email || "N/A"}</span>
                                 </div>
                                 <div className="d-flex align-items-center gap-2">
-                                    <Phone size={15} className="text-success" />
+                                    <Phone size={15} className="text-success flex-shrink-0" />
                                     <span>{complaint.student?.phone || "No phone updated"}</span>
                                 </div>
                             </div>

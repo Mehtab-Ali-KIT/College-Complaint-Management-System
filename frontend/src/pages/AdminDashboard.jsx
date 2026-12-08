@@ -223,10 +223,10 @@ function AdminDashboard() {
             <Navbar activeTab="admin-dashboard" />
             <Toast toast={toast} onClose={() => setToast(null)} />
 
-            <div className="container-fluid px-4 mt-4 max-w-7xl mx-auto" style={{ maxWidth: "1280px" }}>
+            <div className="container-fluid px-3 px-sm-4 mt-3 mt-sm-4 max-w-7xl mx-auto" style={{ maxWidth: "1280px" }}>
                 {/* Admin Header Banner */}
                 <div
-                    className="p-4 p-md-5 rounded-4 text-white mb-4 position-relative overflow-hidden shadow-sm"
+                    className="p-3 p-sm-4 p-md-5 rounded-4 text-white mb-4 position-relative overflow-hidden shadow-sm"
                     style={{
                         background: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%)"
                     }}
@@ -234,24 +234,24 @@ function AdminDashboard() {
                     <div className="row align-items-center position-relative" style={{ zIndex: 1 }}>
                         <div className="col-lg-8">
                             <div className="d-flex align-items-center gap-2 mb-2">
-                                <span className="badge bg-primary text-white fw-bold px-3 py-1.5 rounded-pill shadow-sm">
+                                <span className="badge bg-primary text-white fw-bold px-3 py-1 rounded-pill shadow-sm">
                                     <Shield size={14} className="me-1" /> Admin Control Center
                                 </span>
                             </div>
-                            <h2 className="display-6 fw-bold mb-2">College Complaint Management</h2>
+                            <h2 className="fs-2 fw-bold mb-2">College Complaint Management</h2>
                             <p className="lead mb-0 text-white-50 fs-6">
                                 Oversee campus grievances, delegate complaints to dedicated staff, and monitor institutional resolution metrics.
                             </p>
                         </div>
-                        <div className="col-lg-4 text-lg-end mt-3 mt-lg-0 d-flex gap-2 justify-content-lg-end">
+                        <div className="col-lg-4 text-lg-end mt-3 mt-lg-0 d-flex flex-wrap gap-2 justify-content-lg-end">
                             <button
-                                className="btn btn-light btn-md fw-bold text-dark shadow-sm rounded-3 px-3 d-flex align-items-center gap-1.5"
+                                className="btn btn-light btn-md fw-bold text-dark shadow-sm rounded-3 px-3 d-flex align-items-center justify-content-center gap-2 flex-fill flex-sm-grow-0"
                                 onClick={() => setShowStaffModal(true)}
                             >
                                 <UserPlus size={16} /> Add Staff
                             </button>
                             <button
-                                className="btn btn-outline-light btn-md fw-bold shadow-sm rounded-3 px-3 d-flex align-items-center gap-1.5"
+                                className="btn btn-outline-light btn-md fw-bold shadow-sm rounded-3 px-3 d-flex align-items-center justify-content-center gap-2 flex-fill flex-sm-grow-0"
                                 onClick={() => setShowCatModal(true)}
                             >
                                 <FolderPlus size={16} /> Add Category
@@ -261,72 +261,72 @@ function AdminDashboard() {
                 </div>
 
                 {/* Statistics Cards */}
-                <div className="row g-3 mb-4">
-                    <div className="col-6 col-md">
-                        <div className="stat-card" style={{ "--card-accent": "#4f46e5" }}>
-                            <div className="d-flex justify-content-between align-items-center">
-                                <div>
+                <div className="row g-2 g-sm-3 mb-4">
+                    <div className="col-6 col-sm-4 col-lg">
+                        <div className="stat-card h-100" style={{ "--card-accent": "#4f46e5" }}>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                                <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Total Logs</p>
                                     <h3 className="fw-bold text-dark mb-0">{totalComplaints}</h3>
                                 </div>
                                 <div className="stat-icon bg-primary-light text-primary">
-                                    <FileText size={22} />
+                                    <FileText size={20} />
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="col-6 col-md">
-                        <div className="stat-card" style={{ "--card-accent": "#f59e0b" }}>
-                            <div className="d-flex justify-content-between align-items-center">
-                                <div>
+                    <div className="col-6 col-sm-4 col-lg">
+                        <div className="stat-card h-100" style={{ "--card-accent": "#f59e0b" }}>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                                <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Pending</p>
                                     <h3 className="fw-bold text-warning mb-0">{pendingCount}</h3>
                                 </div>
                                 <div className="stat-icon" style={{ backgroundColor: "#fef3c7", color: "#d97706" }}>
-                                    <Clock size={22} />
+                                    <Clock size={20} />
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="col-6 col-md">
-                        <div className="stat-card" style={{ "--card-accent": "#0284c7" }}>
-                            <div className="d-flex justify-content-between align-items-center">
-                                <div>
+                    <div className="col-6 col-sm-4 col-lg">
+                        <div className="stat-card h-100" style={{ "--card-accent": "#0284c7" }}>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                                <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Assigned</p>
                                     <h3 className="fw-bold text-info mb-0">{assignedCount}</h3>
                                 </div>
                                 <div className="stat-icon" style={{ backgroundColor: "#e0f2fe", color: "#0369a1" }}>
-                                    <UserCheck size={22} />
+                                    <UserCheck size={20} />
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="col-6 col-md">
-                        <div className="stat-card" style={{ "--card-accent": "#6366f1" }}>
-                            <div className="d-flex justify-content-between align-items-center">
-                                <div>
+                    <div className="col-6 col-sm-6 col-lg">
+                        <div className="stat-card h-100" style={{ "--card-accent": "#6366f1" }}>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                                <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">In Progress</p>
-                                    <h3 className="fw-bold" style={{ color: "#4f46e5" }}>{inProgressCount}</h3>
+                                    <h3 className="fw-bold mb-0" style={{ color: "#4f46e5" }}>{inProgressCount}</h3>
                                 </div>
                                 <div className="stat-icon" style={{ backgroundColor: "#e0e7ff", color: "#4f46e5" }}>
-                                    <AlertCircle size={22} />
+                                    <AlertCircle size={20} />
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="col-12 col-md">
-                        <div className="stat-card" style={{ "--card-accent": "#10b981" }}>
-                            <div className="d-flex justify-content-between align-items-center">
-                                <div>
+                    <div className="col-12 col-sm-6 col-lg">
+                        <div className="stat-card h-100" style={{ "--card-accent": "#10b981" }}>
+                            <div className="d-flex justify-content-between align-items-center gap-2">
+                                <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Resolved</p>
                                     <h3 className="fw-bold text-success mb-0">{resolvedCount}</h3>
                                 </div>
                                 <div className="stat-icon" style={{ backgroundColor: "#d1fae5", color: "#059669" }}>
-                                    <CheckCircle2 size={22} />
+                                    <CheckCircle2 size={20} />
                                 </div>
                             </div>
                         </div>
@@ -334,8 +334,8 @@ function AdminDashboard() {
                 </div>
 
                 {/* Navigation Tabs Header */}
-                <div className="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
-                    <div className="d-flex gap-2">
+                <div className="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-2 mb-3 border-bottom pb-3">
+                    <div className="filter-scroll-row">
                         <button
                             className={`btn btn-sm ${activeSection === 'complaints' ? 'btn-primary-custom' : 'btn-outline-custom'}`}
                             onClick={() => setActiveSection("complaints")}
@@ -357,7 +357,7 @@ function AdminDashboard() {
                     </div>
 
                     <button
-                        className="btn btn-sm btn-outline-custom d-flex align-items-center gap-1.5"
+                        className="btn btn-sm btn-outline-custom d-flex align-items-center justify-content-center gap-2 align-self-start align-self-md-auto"
                         onClick={fetchAllData}
                         title="Refresh Data"
                     >
@@ -384,7 +384,7 @@ function AdminDashboard() {
                                     </div>
                                 </div>
                                 <div className="col-md-7">
-                                    <div className="d-flex flex-wrap gap-2 justify-content-md-end">
+                                    <div className="filter-scroll-row justify-content-md-end">
                                         {["All", "Pending", "Assigned", "In Progress", "Resolved", "Closed"].map(status => (
                                             <button
                                                 key={status}
@@ -401,88 +401,130 @@ function AdminDashboard() {
                         </div>
 
                         {/* Complaints Data Table */}
-                        <div className="custom-card p-4">
+                        <div className="custom-card p-3 p-sm-4">
                             {loading ? (
                                 <div className="text-center py-5">
                                     <div className="spinner-border text-primary" role="status"></div>
                                     <p className="text-muted small mt-2">Loading campus complaints...</p>
                                 </div>
                             ) : filteredComplaints.length === 0 ? (
-                                <div className="text-center py-5 bg-light rounded-3 border">
+                                <div className="text-center py-5 px-3 bg-light rounded-3 border">
                                     <FileText size={44} className="text-muted mb-2" />
                                     <h5>No complaints found</h5>
                                     <p className="text-muted small mb-0">Try changing your search term or filter parameters.</p>
                                 </div>
                             ) : (
-                                <div className="table-responsive">
-                                    <table className="table-custom">
-                                        <thead>
-                                            <tr>
-                                                <th>Complaint ID</th>
-                                                <th>Student</th>
-                                                <th>Category</th>
-                                                <th>Subject</th>
-                                                <th>Priority</th>
-                                                <th>Status</th>
-                                                <th>Submitted</th>
-                                                <th>Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {filteredComplaints.map(complaint => (
-                                                <tr key={complaint._id}>
-                                                    <td>
-                                                        <span className="fw-bold text-dark">{complaint.complaintId}</span>
-                                                    </td>
-                                                    <td>
-                                                        <div className="fw-semibold text-dark">{complaint.student?.name || "Anonymous"}</div>
-                                                        <div className="text-muted small">{complaint.student?.email || "N/A"}</div>
-                                                    </td>
-                                                    <td>
-                                                        <span className="badge bg-light text-dark border px-2.5 py-1">
-                                                            {complaint.category?.name || "General"}
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <div className="fw-semibold text-dark text-truncate" style={{ maxWidth: "240px" }}>
-                                                            {complaint.subject}
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <PriorityBadge priority={complaint.priority} />
-                                                    </td>
-                                                    <td>
-                                                        <StatusBadge status={complaint.status} />
-                                                    </td>
-                                                    <td className="text-muted small">
-                                                        {new Date(complaint.createdAt).toLocaleDateString()}
-                                                    </td>
-                                                    <td>
-                                                        <div className="d-flex align-items-center gap-1.5">
-                                                            <Link
-                                                                to={`/admin/complaint/${complaint._id}`}
-                                                                className="btn btn-sm btn-outline-custom p-1.5"
-                                                                title="View Details"
-                                                            >
-                                                                <Eye size={15} />
-                                                            </Link>
-                                                            <button
-                                                                className="btn btn-sm btn-primary-custom px-2.5 py-1"
-                                                                style={{ fontSize: "0.78rem" }}
-                                                                onClick={() => {
-                                                                    setSelectedComplaint(complaint);
-                                                                    setShowAssignModal(true);
-                                                                }}
-                                                            >
-                                                                <UserCheck size={14} /> Assign
-                                                            </button>
-                                                        </div>
-                                                    </td>
+                                <>
+                                    {/* Mobile Card List */}
+                                    <div className="d-md-none d-flex flex-column gap-3">
+                                        {filteredComplaints.map(complaint => (
+                                            <div key={complaint._id} className="mobile-complaint-card">
+                                                <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                                    <span className="fw-bold text-primary small">{complaint.complaintId}</span>
+                                                    <StatusBadge status={complaint.status} />
+                                                </div>
+                                                <div className="fw-semibold text-dark mb-1">{complaint.subject}</div>
+                                                <div className="text-muted small mb-2">
+                                                    By {complaint.student?.name || "Anonymous"} • {new Date(complaint.createdAt).toLocaleDateString()}
+                                                </div>
+                                                <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                                    <span className="badge bg-light text-dark border">
+                                                        {complaint.category?.name || "General"}
+                                                    </span>
+                                                    <PriorityBadge priority={complaint.priority} />
+                                                </div>
+                                                <div className="d-flex gap-2 pt-2 border-top">
+                                                    <Link
+                                                        to={`/admin/complaint/${complaint._id}`}
+                                                        className="btn btn-sm btn-outline-custom flex-fill justify-content-center"
+                                                    >
+                                                        <Eye size={15} /> View
+                                                    </Link>
+                                                    <button
+                                                        className="btn btn-sm btn-primary-custom flex-fill justify-content-center"
+                                                        onClick={() => {
+                                                            setSelectedComplaint(complaint);
+                                                            setShowAssignModal(true);
+                                                        }}
+                                                    >
+                                                        <UserCheck size={14} /> Assign
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    {/* Desktop Table */}
+                                    <div className="d-none d-md-block table-responsive">
+                                        <table className="table-custom">
+                                            <thead>
+                                                <tr>
+                                                    <th>Complaint ID</th>
+                                                    <th>Student</th>
+                                                    <th>Category</th>
+                                                    <th>Subject</th>
+                                                    <th>Priority</th>
+                                                    <th>Status</th>
+                                                    <th>Submitted</th>
+                                                    <th>Action</th>
                                                 </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
+                                            </thead>
+                                            <tbody>
+                                                {filteredComplaints.map(complaint => (
+                                                    <tr key={complaint._id}>
+                                                        <td>
+                                                            <span className="fw-bold text-dark">{complaint.complaintId}</span>
+                                                        </td>
+                                                        <td>
+                                                            <div className="fw-semibold text-dark">{complaint.student?.name || "Anonymous"}</div>
+                                                            <div className="text-muted small">{complaint.student?.email || "N/A"}</div>
+                                                        </td>
+                                                        <td>
+                                                            <span className="badge bg-light text-dark border px-2 py-1">
+                                                                {complaint.category?.name || "General"}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <div className="fw-semibold text-dark text-truncate" style={{ maxWidth: "240px" }}>
+                                                                {complaint.subject}
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <PriorityBadge priority={complaint.priority} />
+                                                        </td>
+                                                        <td>
+                                                            <StatusBadge status={complaint.status} />
+                                                        </td>
+                                                        <td className="text-muted small">
+                                                            {new Date(complaint.createdAt).toLocaleDateString()}
+                                                        </td>
+                                                        <td>
+                                                            <div className="d-flex align-items-center gap-2">
+                                                                <Link
+                                                                    to={`/admin/complaint/${complaint._id}`}
+                                                                    className="btn btn-sm btn-outline-custom p-2"
+                                                                    title="View Details"
+                                                                >
+                                                                    <Eye size={15} />
+                                                                </Link>
+                                                                <button
+                                                                    className="btn btn-sm btn-primary-custom px-2 py-1"
+                                                                    style={{ fontSize: "0.78rem" }}
+                                                                    onClick={() => {
+                                                                        setSelectedComplaint(complaint);
+                                                                        setShowAssignModal(true);
+                                                                    }}
+                                                                >
+                                                                    <UserCheck size={14} /> Assign
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </>
                             )}
                         </div>
                     </>
@@ -490,14 +532,14 @@ function AdminDashboard() {
 
                 {/* Section 2: Staff Members */}
                 {activeSection === "staff" && (
-                    <div className="custom-card p-4">
-                        <div className="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <div className="custom-card p-3 p-sm-4">
+                        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4 pb-3 border-bottom">
                             <div>
                                 <h4 className="fw-bold text-dark mb-1">College Staff Directory</h4>
                                 <p className="text-muted small mb-0">Authorized maintenance supervisors and administrative officers</p>
                             </div>
                             <button
-                                className="btn btn-primary-custom"
+                                className="btn btn-primary-custom align-self-start align-self-sm-auto"
                                 onClick={() => setShowStaffModal(true)}
                             >
                                 <UserPlus size={16} /> Add New Staff Member
@@ -505,7 +547,7 @@ function AdminDashboard() {
                         </div>
 
                         {staffList.length === 0 ? (
-                            <div className="text-center py-5 bg-light rounded-3 border">
+                            <div className="text-center py-5 px-3 bg-light rounded-3 border">
                                 <Users size={44} className="text-muted mb-2" />
                                 <h5>No staff members registered</h5>
                                 <p className="text-muted small mb-3">Add staff accounts so complaints can be delegated.</p>
@@ -519,23 +561,23 @@ function AdminDashboard() {
                                     <div className="col-md-6 col-lg-4" key={staff._id}>
                                         <div className="p-3 rounded-3 border bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
                                             <div className="d-flex align-items-center gap-3 mb-3">
-                                                <div className="brand-icon-box" style={{ width: "42px", height: "42px", borderRadius: "10px" }}>
+                                                <div className="brand-icon-box flex-shrink-0" style={{ width: "42px", height: "42px", borderRadius: "10px" }}>
                                                     <Users size={20} />
                                                 </div>
-                                                <div>
-                                                    <h6 className="fw-bold text-dark mb-0">{staff.name}</h6>
+                                                <div className="min-w-0">
+                                                    <h6 className="fw-bold text-dark mb-0 text-truncate">{staff.name}</h6>
                                                     <span className="badge bg-primary-light text-primary" style={{ fontSize: "0.7rem" }}>
                                                         Staff Member
                                                     </span>
                                                 </div>
                                             </div>
                                             <div className="d-flex flex-column gap-2 text-muted small">
-                                                <div className="d-flex align-items-center gap-2">
-                                                    <Mail size={14} className="text-secondary" />
+                                                <div className="d-flex align-items-center gap-2 min-w-0">
+                                                    <Mail size={14} className="text-secondary flex-shrink-0" />
                                                     <span className="text-truncate">{staff.email}</span>
                                                 </div>
                                                 <div className="d-flex align-items-center gap-2">
-                                                    <Phone size={14} className="text-secondary" />
+                                                    <Phone size={14} className="text-secondary flex-shrink-0" />
                                                     <span>{staff.phone || "No phone updated"}</span>
                                                 </div>
                                             </div>
@@ -549,14 +591,14 @@ function AdminDashboard() {
 
                 {/* Section 3: Categories */}
                 {activeSection === "categories" && (
-                    <div className="custom-card p-4">
-                        <div className="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <div className="custom-card p-3 p-sm-4">
+                        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4 pb-3 border-bottom">
                             <div>
                                 <h4 className="fw-bold text-dark mb-1">Grievance Categories</h4>
                                 <p className="text-muted small mb-0">Classifications for student issues and routing</p>
                             </div>
                             <button
-                                className="btn btn-primary-custom"
+                                className="btn btn-primary-custom align-self-start align-self-sm-auto"
                                 onClick={() => setShowCatModal(true)}
                             >
                                 <FolderPlus size={16} /> Add New Category
@@ -564,7 +606,7 @@ function AdminDashboard() {
                         </div>
 
                         {categoriesList.length === 0 ? (
-                            <div className="text-center py-5 bg-light rounded-3 border">
+                            <div className="text-center py-5 px-3 bg-light rounded-3 border">
                                 <Layers size={44} className="text-muted mb-2" />
                                 <h5>No categories configured</h5>
                             </div>
@@ -573,8 +615,8 @@ function AdminDashboard() {
                                 {categoriesList.map(cat => (
                                     <div className="col-md-6 col-lg-4" key={cat._id}>
                                         <div className="p-3 rounded-3 border bg-white shadow-sm h-100">
-                                            <div className="d-flex align-items-center gap-2.5 mb-2">
-                                                <div className="stat-icon p-2 bg-indigo-50 text-indigo rounded-3" style={{ width: "36px", height: "36px", backgroundColor: "#e0e7ff", color: "#4f46e5" }}>
+                                            <div className="d-flex align-items-center gap-2 mb-2">
+                                                <div className="stat-icon p-2 bg-indigo-50 text-indigo rounded-3 flex-shrink-0" style={{ width: "36px", height: "36px", backgroundColor: "#e0e7ff", color: "#4f46e5" }}>
                                                     <Layers size={18} />
                                                 </div>
                                                 <h6 className="fw-bold text-dark mb-0">{cat.name}</h6>
@@ -591,9 +633,9 @@ function AdminDashboard() {
 
             {/* Modal 1: Add Staff */}
             {showStaffModal && (
-                <div className="modal d-block" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
+                <div className="modal d-block overflow-auto py-3" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
                     <div className="modal-dialog modal-dialog-centered">
-                        <div className="modal-content rounded-4 border-0 shadow-lg p-3">
+                        <div className="modal-content rounded-4 border-0 shadow-lg p-2 p-sm-3">
                             <div className="modal-header border-0 pb-0">
                                 <h5 className="modal-title fw-bold text-dark">Register Staff Member</h5>
                                 <button className="btn-close" onClick={() => setShowStaffModal(false)}></button>
@@ -644,7 +686,7 @@ function AdminDashboard() {
                                         />
                                     </div>
                                 </div>
-                                <div className="modal-footer border-0 pt-0">
+                                <div className="modal-footer border-0 pt-0 flex-wrap gap-2">
                                     <button type="button" className="btn btn-outline-custom" onClick={() => setShowStaffModal(false)}>
                                         Cancel
                                     </button>
@@ -660,9 +702,9 @@ function AdminDashboard() {
 
             {/* Modal 2: Add Category */}
             {showCatModal && (
-                <div className="modal d-block" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
+                <div className="modal d-block overflow-auto py-3" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
                     <div className="modal-dialog modal-dialog-centered">
-                        <div className="modal-content rounded-4 border-0 shadow-lg p-3">
+                        <div className="modal-content rounded-4 border-0 shadow-lg p-2 p-sm-3">
                             <div className="modal-header border-0 pb-0">
                                 <h5 className="modal-title fw-bold text-dark">Create New Category</h5>
                                 <button className="btn-close" onClick={() => setShowCatModal(false)}></button>
@@ -691,7 +733,7 @@ function AdminDashboard() {
                                         ></textarea>
                                     </div>
                                 </div>
-                                <div className="modal-footer border-0 pt-0">
+                                <div className="modal-footer border-0 pt-0 flex-wrap gap-2">
                                     <button type="button" className="btn btn-outline-custom" onClick={() => setShowCatModal(false)}>
                                         Cancel
                                     </button>
@@ -707,9 +749,9 @@ function AdminDashboard() {
 
             {/* Modal 3: Quick Assign Complaint */}
             {showAssignModal && selectedComplaint && (
-                <div className="modal d-block" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
+                <div className="modal d-block overflow-auto py-3" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
                     <div className="modal-dialog modal-dialog-centered">
-                        <div className="modal-content rounded-4 border-0 shadow-lg p-3">
+                        <div className="modal-content rounded-4 border-0 shadow-lg p-2 p-sm-3">
                             <div className="modal-header border-0 pb-0">
                                 <h5 className="modal-title fw-bold text-dark">Assign Complaint to Staff</h5>
                                 <button className="btn-close" onClick={() => setShowAssignModal(false)}></button>
@@ -749,7 +791,7 @@ function AdminDashboard() {
                                         ></textarea>
                                     </div>
                                 </div>
-                                <div className="modal-footer border-0 pt-0">
+                                <div className="modal-footer border-0 pt-0 flex-wrap gap-2">
                                     <button type="button" className="btn btn-outline-custom" onClick={() => setShowAssignModal(false)}>
                                         Cancel
                                     </button>
