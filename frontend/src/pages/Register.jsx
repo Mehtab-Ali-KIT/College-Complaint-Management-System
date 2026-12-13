@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ShieldAlert, User, Mail, Lock, Phone, UserPlus, ArrowLeft, Shield, Clock, CheckCircle2 } from "lucide-react";
 import { Toast } from "../components/Toast";
+import { API_BASE_URL } from "../config/api";
 
 function Register() {
     const [name, setName] = useState("");
@@ -23,7 +24,7 @@ function Register() {
         setLoading(true);
 
         try {
-            const response = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/auth/register", {
+            const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

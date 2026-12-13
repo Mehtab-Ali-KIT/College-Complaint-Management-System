@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import { StatusBadge, PriorityBadge } from "../../components/StatusBadge";
 import { Toast } from "../../components/Toast";
+import { API_BASE_URL } from "../../config/api";
 import {
     ArrowLeft,
     User,
@@ -47,7 +48,7 @@ function StaffComplaintDetails() {
                 return;
             }
 
-            const response = await fetch(`https://college-complaint-management-system-7vo7.onrender.com/api/complaints/${id}`, {
+            const response = await fetch(`${API_BASE_URL}/api/complaints/${id}`, {
                 method: "GET",
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -84,7 +85,7 @@ function StaffComplaintDetails() {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await fetch(`https://college-complaint-management-system-7vo7.onrender.com/api/complaints/${id}/status`, {
+            const response = await fetch(`${API_BASE_URL}/api/complaints/${id}/status`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { StatusBadge, PriorityBadge } from "../components/StatusBadge";
 import { Toast } from "../components/Toast";
+import { API_BASE_URL } from "../config/api";
 import {
     FileText,
     Clock,
@@ -73,20 +74,36 @@ function AdminDashboard() {
         }
 
         Promise.all([
-            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/complaints", {
+            fetch(`${API_BASE_URL}/api/complaints`, {
                 headers: { Authorization: `Bearer ${token}` }
-            }).then(r => r.json()),
-            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/staff", {
+            }).then(async (r) => ({ status: r.status, data: await r.json() })),
+            fetch(`${API_BASE_URL}/api/staff`, {
                 headers: { Authorization: `Bearer ${token}` }
-            }).then(r => r.json()),
-            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/categories", {
+            }).then(async (r) => ({ status: r.status, data: await r.json() })),
+            fetch(`${API_BASE_URL}/api/categories`, {
                 headers: { Authorization: `Bearer ${token}` }
-            }).then(r => r.json())
+            }).then(async (r) => ({ status: r.status, data: await r.json() }))
         ])
-            .then(([compData, staffData, catData]) => {
+            .then(([compRes, staffRes, catRes]) => {
+                if (compRes.status === 401 || staffRes.status === 401) {
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+                    navigate("/");
+                    return;
+                }
+
+                const compData = compRes.data;
+                const staffData = staffRes.data;
+                const catData = catRes.data;
+
                 if (compData.success) setComplaints(compData.complaints || []);
                 if (staffData.success) setStaffList(staffData.staff || []);
                 if (catData.success) setCategoriesList(catData.categories || []);
+
+                const firstError = [compData, staffData, catData].find((d) => !d.success);
+                if (firstError) {
+                    showToast("error", firstError.message || "Failed to load dashboard data.");
+                }
                 setLoading(false);
             })
             .catch(err => {
@@ -123,7 +140,7 @@ function AdminDashboard() {
         e.preventDefault();
         const token = localStorage.getItem("token");
         try {
-            const res = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/staff", {
+            const res = await fetch(`${API_BASE_URL}/api/staff`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -158,7 +175,7 @@ function AdminDashboard() {
         e.preventDefault();
         const token = localStorage.getItem("token");
         try {
-            const res = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/categories", {
+            const res = await fetch(`${API_BASE_URL}/api/categories`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -190,7 +207,7 @@ function AdminDashboard() {
         if (!selectedStaffId || !selectedComplaint) return;
         const token = localStorage.getItem("token");
         try {
-            const res = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/assignments", {
+            const res = await fetch(`${API_BASE_URL}/api/assignments`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

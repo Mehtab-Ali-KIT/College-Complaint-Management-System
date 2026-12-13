@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { Toast } from "../components/Toast";
+import { API_BASE_URL } from "../config/api";
 import { Send, ArrowLeft, Paperclip, AlertTriangle, Layers, Tag, AlignLeft } from "lucide-react";
 
 function SubmitComplaint() {
@@ -25,7 +26,7 @@ function SubmitComplaint() {
         }
 
         // Fetch categories
-        fetch("https://college-complaint-management-system-7vo7.onrender.com/api/categories", {
+        fetch(`${API_BASE_URL}/api/categories`, {
             headers: { Authorization: `Bearer ${token}` }
         })
             .then(res => res.json())
@@ -55,7 +56,7 @@ function SubmitComplaint() {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/complaints", {
+            const response = await fetch(`${API_BASE_URL}/api/complaints`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

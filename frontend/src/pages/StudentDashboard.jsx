@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { StatusBadge, PriorityBadge } from "../components/StatusBadge";
+import { API_BASE_URL } from "../config/api";
 import { PlusCircle, FileText, Clock, CheckCircle2, AlertCircle, ArrowRight, Shield, User, Mail, Sparkles } from "lucide-react";
 
 function StudentDashboard() {
@@ -20,10 +21,10 @@ function StudentDashboard() {
 
         // Fetch User profile & My Complaints simultaneously
         Promise.all([
-            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/student/dashboard", {
+            fetch(`${API_BASE_URL}/api/student/dashboard`, {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(res => res.json()),
-            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/complaints/my", {
+            fetch(`${API_BASE_URL}/api/complaints/my`, {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(res => res.json())
         ])

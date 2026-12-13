@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { StatusBadge, PriorityBadge } from "../components/StatusBadge";
+import { API_BASE_URL } from "../config/api";
 import { Search, PlusCircle, FileText, Calendar, Eye, ArrowLeft, Filter } from "lucide-react";
 
 function MyComplaints() {
@@ -20,7 +21,7 @@ function MyComplaints() {
             return;
         }
 
-        fetch("https://college-complaint-management-system-7vo7.onrender.com/api/complaints/my", {
+        fetch(`${API_BASE_URL}/api/complaints/my`, {
             headers: { Authorization: `Bearer ${token}` }
         })
             .then((res) => res.json())

@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { StatusBadge, PriorityBadge } from "../components/StatusBadge";
 import { Toast } from "../components/Toast";
+import { API_BASE_URL } from "../config/api";
 import {
     ArrowLeft,
     User,
@@ -55,10 +56,10 @@ function AdminComplaintDetails() {
         }
 
         Promise.all([
-            fetch(`https://college-complaint-management-system-7vo7.onrender.com/api/complaints/${id}`, {
+            fetch(`${API_BASE_URL}/api/complaints/${id}`, {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(res => res.json()),
-            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/staff", {
+            fetch(`${API_BASE_URL}/api/staff`, {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(res => res.json())
         ])
@@ -103,7 +104,7 @@ function AdminComplaintDetails() {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/assignments", {
+            const response = await fetch(`${API_BASE_URL}/api/assignments`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -137,7 +138,7 @@ function AdminComplaintDetails() {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await fetch(`https://college-complaint-management-system-7vo7.onrender.com/api/complaints/${id}/status`, {
+            const response = await fetch(`${API_BASE_URL}/api/complaints/${id}/status`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

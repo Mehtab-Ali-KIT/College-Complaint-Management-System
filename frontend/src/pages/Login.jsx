@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ShieldAlert, Mail, Lock, LogIn, Sparkles, UserCheck, ShieldCheck, Wrench, Eye, EyeOff, Clock, CheckCircle2 } from "lucide-react";
 import { Toast } from "../components/Toast";
+import { API_BASE_URL } from "../config/api";
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -22,7 +23,7 @@ function Login() {
         setLoading(true);
 
         try {
-            const response = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/auth/login", {
+            const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
