@@ -55,10 +55,10 @@ function AdminComplaintDetails() {
         }
 
         Promise.all([
-            fetch(`http://localhost:5000/api/complaints/${id}`, {
+            fetch(`https://college-complaint-management-system-7vo7.onrender.com/api/complaints/${id}`, {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(res => res.json()),
-            fetch("http://localhost:5000/api/staff", {
+            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/staff", {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(res => res.json())
         ])
@@ -103,7 +103,7 @@ function AdminComplaintDetails() {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await fetch("http://localhost:5000/api/assignments", {
+            const response = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/assignments", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -137,7 +137,7 @@ function AdminComplaintDetails() {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await fetch(`http://localhost:5000/api/complaints/${id}/status`, {
+            const response = await fetch(`https://college-complaint-management-system-7vo7.onrender.com/api/complaints/${id}/status`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

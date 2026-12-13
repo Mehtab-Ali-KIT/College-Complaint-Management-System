@@ -1,18 +1,19 @@
-const mongoose = require("mongoose");
+const path = require("path");
 const dotenv = require("dotenv");
 const bcrypt = require("bcryptjs");
 
+const connectDB = require("./config/db");
 const User = require("./models/User");
 const Category = require("./models/Category");
 const Complaint = require("./models/Complaint");
 const Assignment = require("./models/Assignment");
 const Feedback = require("./models/Feedback");
 
-dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 const seedData = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/college_complaint_db");
+        await connectDB();
         console.log("Connected to MongoDB for seeding...");
 
         // Clear existing data

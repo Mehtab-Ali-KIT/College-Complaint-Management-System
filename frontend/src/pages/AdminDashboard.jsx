@@ -73,13 +73,13 @@ function AdminDashboard() {
         }
 
         Promise.all([
-            fetch("http://localhost:5000/api/complaints", {
+            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/complaints", {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(r => r.json()),
-            fetch("http://localhost:5000/api/staff", {
+            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/staff", {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(r => r.json()),
-            fetch("http://localhost:5000/api/categories", {
+            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/categories", {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(r => r.json())
         ])
@@ -123,7 +123,7 @@ function AdminDashboard() {
         e.preventDefault();
         const token = localStorage.getItem("token");
         try {
-            const res = await fetch("http://localhost:5000/api/staff", {
+            const res = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/staff", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -158,7 +158,7 @@ function AdminDashboard() {
         e.preventDefault();
         const token = localStorage.getItem("token");
         try {
-            const res = await fetch("http://localhost:5000/api/categories", {
+            const res = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/categories", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -190,7 +190,7 @@ function AdminDashboard() {
         if (!selectedStaffId || !selectedComplaint) return;
         const token = localStorage.getItem("token");
         try {
-            const res = await fetch("http://localhost:5000/api/assignments", {
+            const res = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/assignments", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

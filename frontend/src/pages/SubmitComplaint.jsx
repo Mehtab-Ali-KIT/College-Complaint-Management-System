@@ -25,7 +25,7 @@ function SubmitComplaint() {
         }
 
         // Fetch categories
-        fetch("http://localhost:5000/api/categories", {
+        fetch("https://college-complaint-management-system-7vo7.onrender.com/api/categories", {
             headers: { Authorization: `Bearer ${token}` }
         })
             .then(res => res.json())
@@ -55,7 +55,7 @@ function SubmitComplaint() {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await fetch("http://localhost:5000/api/complaints", {
+            const response = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/complaints", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

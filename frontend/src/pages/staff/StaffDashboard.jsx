@@ -47,7 +47,7 @@ function StaffDashboard() {
                 return;
             }
 
-            const response = await fetch("http://localhost:5000/api/assignments/my", {
+            const response = await fetch("https://college-complaint-management-system-7vo7.onrender.com/api/assignments/my", {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     "Content-Type": "application/json"
@@ -97,7 +97,7 @@ function StaffDashboard() {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await fetch(`http://localhost:5000/api/complaints/${selectedComplaint._id}/status`, {
+            const response = await fetch(`https://college-complaint-management-system-7vo7.onrender.com/api/complaints/${selectedComplaint._id}/status`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

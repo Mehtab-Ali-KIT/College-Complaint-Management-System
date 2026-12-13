@@ -20,10 +20,10 @@ function StudentDashboard() {
 
         // Fetch User profile & My Complaints simultaneously
         Promise.all([
-            fetch("http://localhost:5000/api/student/dashboard", {
+            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/student/dashboard", {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(res => res.json()),
-            fetch("http://localhost:5000/api/complaints/my", {
+            fetch("https://college-complaint-management-system-7vo7.onrender.com/api/complaints/my", {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(res => res.json())
         ])
