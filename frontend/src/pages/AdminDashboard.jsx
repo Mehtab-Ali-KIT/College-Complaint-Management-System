@@ -12,7 +12,6 @@ import {
     CheckCircle2,
     Users,
     Layers,
-    PlusCircle,
     Search,
     RefreshCw,
     Eye,
@@ -22,7 +21,14 @@ import {
     UserPlus,
     FolderPlus,
     X,
-    Filter
+    Pencil,
+    Trash2,
+    LayoutDashboard,
+    LogOut,
+    TrendingUp,
+    Sparkles,
+    AlertTriangle,
+    ChevronRight
 } from "lucide-react";
 
 function AdminDashboard() {
@@ -35,6 +41,7 @@ function AdminDashboard() {
 
     // UI States
     const [activeSection, setActiveSection] = useState("complaints"); // "complaints" | "staff" | "categories"
+    const [sidebarOpen, setSidebarOpen] = useState(false);
     const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
     const [statusFilter, setStatusFilter] = useState("All");
@@ -42,6 +49,8 @@ function AdminDashboard() {
 
     // Modal States
     const [showStaffModal, setShowStaffModal] = useState(false);
+    const [showEditStaffModal, setShowEditStaffModal] = useState(false);
+    const [showDeleteStaffModal, setShowDeleteStaffModal] = useState(false);
     const [showCatModal, setShowCatModal] = useState(false);
     const [showAssignModal, setShowAssignModal] = useState(false);
     const [selectedComplaint, setSelectedComplaint] = useState(null);
@@ -53,6 +62,19 @@ function AdminDashboard() {
     const [newStaffEmail, setNewStaffEmail] = useState("");
     const [newStaffPhone, setNewStaffPhone] = useState("");
     const [newStaffPass, setNewStaffPass] = useState("");
+
+    // Form inputs for editing / deleting Staff
+    const [editingStaff, setEditingStaff] = useState(null);
+    const [editStaffName, setEditStaffName] = useState("");
+    const [editStaffEmail, setEditStaffEmail] = useState("");
+    const [editStaffPhone, setEditStaffPhone] = useState("");
+    const [editStaffPass, setEditStaffPass] = useState("");
+    const [savingStaff, setSavingStaff] = useState(false);
+
+    const [deletingStaff, setDeletingStaff] = useState(null);
+    const [deletingInProgress, setDeletingInProgress] = useState(false);
+
+    const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
 
     // Form inputs for new Category
     const [newCatName, setNewCatName] = useState("");
@@ -117,6 +139,14 @@ function AdminDashboard() {
         fetchAllData();
     }, []);
 
+    useEffect(() => {
+        const onKeyDown = (e) => {
+            if (e.key === "Escape") setSidebarOpen(false);
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, []);
+
     // Filter complaints
     const filteredComplaints = complaints.filter(c => {
         const matchesStatus = statusFilter === "All" || c.status === statusFilter;
@@ -134,6 +164,30 @@ function AdminDashboard() {
     const assignedCount = complaints.filter(c => c.status === "Assigned").length;
     const inProgressCount = complaints.filter(c => c.status === "In Progress").length;
     const resolvedCount = complaints.filter(c => c.status === "Resolved" || c.status === "Closed").length;
+    const resolutionRate = totalComplaints > 0 ? Math.round((resolvedCount / totalComplaints) * 100) : 0;
+
+    const getInitials = (name = "") => {
+        const parts = name.trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return "ST";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+    };
+
+    const handleStatClick = (status) => {
+        setActiveSection("complaints");
+        setStatusFilter(status);
+    };
+
+    const handleSidebarNavigate = (section) => {
+        setActiveSection(section);
+        setSidebarOpen(false);
+    };
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        navigate("/");
+    };
 
     // Handle Create Staff
     const handleCreateStaff = async (e) => {
@@ -167,6 +221,89 @@ function AdminDashboard() {
             }
         } catch (err) {
             showToast("error", "Server connection error");
+        }
+    };
+
+    // Open Edit Staff Modal
+    const openEditStaffModal = (staff) => {
+        setEditingStaff(staff);
+        setEditStaffName(staff.name || "");
+        setEditStaffEmail(staff.email || "");
+        setEditStaffPhone(staff.phone || "");
+        setEditStaffPass("");
+        setShowEditStaffModal(true);
+    };
+
+    // Handle Update Staff
+    const handleUpdateStaff = async (e) => {
+        e.preventDefault();
+        if (!editingStaff) return;
+        setSavingStaff(true);
+        const token = localStorage.getItem("token");
+        try {
+            const payload = {
+                name: editStaffName,
+                email: editStaffEmail,
+                phone: editStaffPhone
+            };
+            if (editStaffPass.trim()) {
+                payload.password = editStaffPass.trim();
+            }
+            const res = await fetch(`${API_BASE_URL}/api/staff/${editingStaff._id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast("success", "Staff member updated successfully!");
+                setShowEditStaffModal(false);
+                setEditingStaff(null);
+                fetchAllData();
+            } else {
+                showToast("error", data.message || "Failed to update staff member.");
+            }
+        } catch (err) {
+            showToast("error", "Server connection error");
+        } finally {
+            setSavingStaff(false);
+        }
+    };
+
+    // Open Delete Staff Confirmation Modal
+    const openDeleteStaffModal = (staff) => {
+        setDeletingStaff(staff);
+        setShowDeleteStaffModal(true);
+    };
+
+    // Handle Delete Staff
+    const handleDeleteStaff = async () => {
+        if (!deletingStaff) return;
+        setDeletingInProgress(true);
+        const token = localStorage.getItem("token");
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/staff/${deletingStaff._id}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast("success", "Staff member deleted successfully!");
+                setShowDeleteStaffModal(false);
+                setDeletingStaff(null);
+                fetchAllData();
+            } else {
+                showToast("error", data.message || "Failed to delete staff member.");
+            }
+        } catch (err) {
+            showToast("error", "Server connection error");
+        } finally {
+            setDeletingInProgress(false);
         }
     };
 
@@ -236,39 +373,203 @@ function AdminDashboard() {
     };
 
     return (
-        <div className="min-vh-100 pb-5" style={{ backgroundColor: "#f8fafc" }}>
-            <Navbar activeTab="admin-dashboard" />
+        <div className="min-vh-100 pb-5" style={{ backgroundColor: "#f1f5f9" }}>
+            <Navbar
+                activeTab="admin-dashboard"
+                onDashboardClick={() => setSidebarOpen((prev) => !prev)}
+                isSidebarOpen={sidebarOpen}
+            />
             <Toast toast={toast} onClose={() => setToast(null)} />
+
+            {/* Slide-out Admin Sidebar Drawer (opens on clicking Dashboard) */}
+            {sidebarOpen && (
+                <div
+                    className="admin-sidebar-backdrop"
+                    onClick={() => setSidebarOpen(false)}
+                    aria-hidden="true"
+                />
+            )}
+            <aside className={`admin-sidebar ${sidebarOpen ? "open" : ""}`} aria-label="Admin Dashboard Sidebar">
+                <div className="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-white border-opacity-10">
+                    <div className="d-flex align-items-center gap-2">
+                        <div className="brand-icon-box" style={{ width: "36px", height: "36px", borderRadius: "10px" }}>
+                            <Shield size={18} />
+                        </div>
+                        <div>
+                            <div className="fw-bold text-white lh-1">Admin Panel</div>
+                            <span style={{ fontSize: "0.7rem", color: "#94a3b8" }}>Control Center</span>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        className="btn btn-sm btn-outline-light border-opacity-25 rounded-3 p-1"
+                        onClick={() => setSidebarOpen(false)}
+                        aria-label="Close sidebar"
+                    >
+                        <X size={18} />
+                    </button>
+                </div>
+
+                {/* Admin Profile Card */}
+                <div className="p-3 rounded-3 mb-4" style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}>
+                    <div className="d-flex align-items-center gap-2">
+                        <div className="admin-avatar-circle" style={{ width: "38px", height: "38px", fontSize: "0.82rem" }}>
+                            {getInitials(currentUser.name || "Admin")}
+                        </div>
+                        <div className="min-w-0">
+                            <div className="fw-semibold text-white small text-truncate">{currentUser.name || "Administrator"}</div>
+                            <div style={{ fontSize: "0.72rem", color: "#94a3b8" }} className="text-truncate">{currentUser.email || "admin@college.edu"}</div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Navigation */}
+                <div className="text-uppercase fw-semibold mb-2 px-2" style={{ fontSize: "0.68rem", letterSpacing: "0.08em", color: "#94a3b8" }}>
+                    Navigation
+                </div>
+                <div className="d-flex flex-column gap-1 mb-4">
+                    <button
+                        type="button"
+                        className={`admin-sidebar-nav-btn ${activeSection === "complaints" ? "active" : ""}`}
+                        onClick={() => handleSidebarNavigate("complaints")}
+                    >
+                        <span className="d-flex align-items-center gap-2">
+                            <FileText size={16} /> All Complaints
+                        </span>
+                        <span className="badge rounded-pill bg-white bg-opacity-10 text-white">{totalComplaints}</span>
+                    </button>
+                    <button
+                        type="button"
+                        className={`admin-sidebar-nav-btn ${activeSection === "staff" ? "active" : ""}`}
+                        onClick={() => handleSidebarNavigate("staff")}
+                    >
+                        <span className="d-flex align-items-center gap-2">
+                            <Users size={16} /> Staff Members
+                        </span>
+                        <span className="badge rounded-pill bg-white bg-opacity-10 text-white">{staffList.length}</span>
+                    </button>
+                    <button
+                        type="button"
+                        className={`admin-sidebar-nav-btn ${activeSection === "categories" ? "active" : ""}`}
+                        onClick={() => handleSidebarNavigate("categories")}
+                    >
+                        <span className="d-flex align-items-center gap-2">
+                            <Layers size={16} /> Categories
+                        </span>
+                        <span className="badge rounded-pill bg-white bg-opacity-10 text-white">{categoriesList.length}</span>
+                    </button>
+                </div>
+
+                {/* Quick Actions */}
+                <div className="text-uppercase fw-semibold mb-2 px-2" style={{ fontSize: "0.68rem", letterSpacing: "0.08em", color: "#94a3b8" }}>
+                    Quick Actions
+                </div>
+                <div className="d-flex flex-column gap-1 mb-auto">
+                    <button
+                        type="button"
+                        className="admin-sidebar-nav-btn"
+                        onClick={() => {
+                            setSidebarOpen(false);
+                            setShowStaffModal(true);
+                        }}
+                    >
+                        <span className="d-flex align-items-center gap-2">
+                            <UserPlus size={16} className="text-info" /> Add Staff Member
+                        </span>
+                        <ChevronRight size={14} className="opacity-50" />
+                    </button>
+                    <button
+                        type="button"
+                        className="admin-sidebar-nav-btn"
+                        onClick={() => {
+                            setSidebarOpen(false);
+                            setShowCatModal(true);
+                        }}
+                    >
+                        <span className="d-flex align-items-center gap-2">
+                            <FolderPlus size={16} className="text-warning" /> Add Category
+                        </span>
+                        <ChevronRight size={14} className="opacity-50" />
+                    </button>
+                    <button
+                        type="button"
+                        className="admin-sidebar-nav-btn"
+                        onClick={() => {
+                            fetchAllData();
+                            setSidebarOpen(false);
+                        }}
+                    >
+                        <span className="d-flex align-items-center gap-2">
+                            <RefreshCw size={16} className={loading ? "spin text-success" : "text-success"} /> Refresh Data
+                        </span>
+                    </button>
+                </div>
+
+                {/* Resolution Rate Widget & Logout */}
+                <div className="mt-3 pt-3 border-top border-white border-opacity-10">
+                    <div className="p-3 rounded-3 mb-3" style={{ background: "rgba(16, 185, 129, 0.1)", border: "1px solid rgba(16, 185, 129, 0.2)" }}>
+                        <div className="d-flex justify-content-between align-items-center mb-1">
+                            <span className="small fw-semibold text-white d-flex align-items-center gap-1">
+                                <TrendingUp size={14} className="text-success" /> Resolution Rate
+                            </span>
+                            <span className="fw-bold text-success small">{resolutionRate}%</span>
+                        </div>
+                        <div className="progress" style={{ height: "6px", backgroundColor: "rgba(255,255,255,0.12)" }}>
+                            <div
+                                className="progress-bar bg-success"
+                                role="progressbar"
+                                style={{ width: `${resolutionRate}%` }}
+                            ></div>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="btn btn-sm btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 rounded-3 py-2"
+                    >
+                        <LogOut size={15} /> Logout
+                    </button>
+                </div>
+            </aside>
 
             <div className="container-fluid px-3 px-sm-4 mt-3 mt-sm-4 max-w-7xl mx-auto" style={{ maxWidth: "1280px" }}>
                 {/* Admin Header Banner */}
-                <div
-                    className="p-3 p-sm-4 p-md-5 rounded-4 text-white mb-4 position-relative overflow-hidden shadow-sm"
-                    style={{
-                        background: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%)"
-                    }}
-                >
+                <div className="admin-hero-banner p-3 p-sm-4 p-md-5 rounded-4 text-white mb-4 position-relative overflow-hidden">
+                    <div className="admin-hero-orb" style={{ width: "220px", height: "220px", top: "-80px", right: "-40px", background: "rgba(99, 102, 241, 0.25)" }} />
                     <div className="row align-items-center position-relative" style={{ zIndex: 1 }}>
-                        <div className="col-lg-8">
-                            <div className="d-flex align-items-center gap-2 mb-2">
-                                <span className="badge bg-primary text-white fw-bold px-3 py-1 rounded-pill shadow-sm">
-                                    <Shield size={14} className="me-1" /> Admin Control Center
+                        <div className="col-lg-7">
+                            <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                <span className="badge bg-primary bg-opacity-75 text-white fw-semibold px-3 py-2 rounded-pill shadow-sm d-inline-flex align-items-center gap-1">
+                                    <Shield size={14} /> Admin Control Center
+                                </span>
+                                <span className="badge bg-white bg-opacity-10 text-white fw-medium px-3 py-2 rounded-pill border border-white border-opacity-10 d-inline-flex align-items-center gap-1">
+                                    <Sparkles size={13} className="text-warning" /> {resolutionRate}% Resolution Rate
                                 </span>
                             </div>
                             <h2 className="fs-2 fw-bold mb-2">College Complaint Management</h2>
-                            <p className="lead mb-0 text-white-50 fs-6">
-                                Oversee campus grievances, delegate complaints to dedicated staff, and monitor institutional resolution metrics.
+                            <p className="mb-0 text-white-50" style={{ maxWidth: "580px" }}>
+                                Oversee campus grievances, manage your staff directory, and monitor institutional resolution metrics in real time.
                             </p>
                         </div>
-                        <div className="col-lg-4 text-lg-end mt-3 mt-lg-0 d-flex flex-wrap gap-2 justify-content-lg-end">
+                        <div className="col-lg-5 text-lg-end mt-3 mt-lg-0 d-flex flex-wrap gap-2 justify-content-lg-end">
                             <button
+                                type="button"
+                                className="btn btn-outline-light btn-md fw-semibold shadow-sm rounded-3 px-3 d-flex align-items-center justify-content-center gap-2 flex-fill flex-sm-grow-0"
+                                onClick={() => setSidebarOpen(true)}
+                            >
+                                <LayoutDashboard size={16} /> Dashboard Menu
+                            </button>
+                            <button
+                                type="button"
                                 className="btn btn-light btn-md fw-bold text-dark shadow-sm rounded-3 px-3 d-flex align-items-center justify-content-center gap-2 flex-fill flex-sm-grow-0"
                                 onClick={() => setShowStaffModal(true)}
                             >
                                 <UserPlus size={16} /> Add Staff
                             </button>
                             <button
-                                className="btn btn-outline-light btn-md fw-bold shadow-sm rounded-3 px-3 d-flex align-items-center justify-content-center gap-2 flex-fill flex-sm-grow-0"
+                                type="button"
+                                className="btn btn-primary-custom btn-md fw-bold shadow-sm rounded-3 px-3 d-flex align-items-center justify-content-center gap-2 flex-fill flex-sm-grow-0"
                                 onClick={() => setShowCatModal(true)}
                             >
                                 <FolderPlus size={16} /> Add Category
@@ -280,7 +581,11 @@ function AdminDashboard() {
                 {/* Statistics Cards */}
                 <div className="row g-2 g-sm-3 mb-4">
                     <div className="col-6 col-sm-4 col-lg">
-                        <div className="stat-card h-100" style={{ "--card-accent": "#4f46e5" }}>
+                        <div
+                            className="stat-card admin-stat-interactive h-100"
+                            style={{ "--card-accent": "#4f46e5" }}
+                            onClick={() => handleStatClick("All")}
+                        >
                             <div className="d-flex justify-content-between align-items-center gap-2">
                                 <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Total Logs</p>
@@ -294,7 +599,11 @@ function AdminDashboard() {
                     </div>
 
                     <div className="col-6 col-sm-4 col-lg">
-                        <div className="stat-card h-100" style={{ "--card-accent": "#f59e0b" }}>
+                        <div
+                            className="stat-card admin-stat-interactive h-100"
+                            style={{ "--card-accent": "#f59e0b" }}
+                            onClick={() => handleStatClick("Pending")}
+                        >
                             <div className="d-flex justify-content-between align-items-center gap-2">
                                 <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Pending</p>
@@ -308,7 +617,11 @@ function AdminDashboard() {
                     </div>
 
                     <div className="col-6 col-sm-4 col-lg">
-                        <div className="stat-card h-100" style={{ "--card-accent": "#0284c7" }}>
+                        <div
+                            className="stat-card admin-stat-interactive h-100"
+                            style={{ "--card-accent": "#0284c7" }}
+                            onClick={() => handleStatClick("Assigned")}
+                        >
                             <div className="d-flex justify-content-between align-items-center gap-2">
                                 <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Assigned</p>
@@ -322,7 +635,11 @@ function AdminDashboard() {
                     </div>
 
                     <div className="col-6 col-sm-6 col-lg">
-                        <div className="stat-card h-100" style={{ "--card-accent": "#6366f1" }}>
+                        <div
+                            className="stat-card admin-stat-interactive h-100"
+                            style={{ "--card-accent": "#6366f1" }}
+                            onClick={() => handleStatClick("In Progress")}
+                        >
                             <div className="d-flex justify-content-between align-items-center gap-2">
                                 <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">In Progress</p>
@@ -336,7 +653,11 @@ function AdminDashboard() {
                     </div>
 
                     <div className="col-12 col-sm-6 col-lg">
-                        <div className="stat-card h-100" style={{ "--card-accent": "#10b981" }}>
+                        <div
+                            className="stat-card admin-stat-interactive h-100"
+                            style={{ "--card-accent": "#10b981" }}
+                            onClick={() => handleStatClick("Resolved")}
+                        >
                             <div className="d-flex justify-content-between align-items-center gap-2">
                                 <div className="min-w-0">
                                     <p className="text-muted small fw-semibold text-uppercase mb-1">Resolved</p>
@@ -576,27 +897,45 @@ function AdminDashboard() {
                             <div className="row g-3">
                                 {staffList.map(staff => (
                                     <div className="col-md-6 col-lg-4" key={staff._id}>
-                                        <div className="p-3 rounded-3 border bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
-                                            <div className="d-flex align-items-center gap-3 mb-3">
-                                                <div className="brand-icon-box flex-shrink-0" style={{ width: "42px", height: "42px", borderRadius: "10px" }}>
-                                                    <Users size={20} />
+                                        <div className="admin-staff-card p-3 p-sm-4 h-100 d-flex flex-column justify-content-between">
+                                            <div>
+                                                <div className="d-flex align-items-center gap-3 mb-3">
+                                                    <div className="admin-avatar-circle">
+                                                        {getInitials(staff.name)}
+                                                    </div>
+                                                    <div className="min-w-0 flex-grow-1">
+                                                        <h6 className="fw-bold text-dark mb-1 text-truncate">{staff.name}</h6>
+                                                        <span className="badge bg-primary-light text-primary px-2 py-1 rounded-pill" style={{ fontSize: "0.7rem" }}>
+                                                            Staff Member
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div className="min-w-0">
-                                                    <h6 className="fw-bold text-dark mb-0 text-truncate">{staff.name}</h6>
-                                                    <span className="badge bg-primary-light text-primary" style={{ fontSize: "0.7rem" }}>
-                                                        Staff Member
-                                                    </span>
+                                                <div className="d-flex flex-column gap-2 text-muted small mb-3 p-2 rounded-3 bg-light border">
+                                                    <div className="d-flex align-items-center gap-2 min-w-0">
+                                                        <Mail size={14} className="text-primary flex-shrink-0" />
+                                                        <span className="text-truncate">{staff.email}</span>
+                                                    </div>
+                                                    <div className="d-flex align-items-center gap-2">
+                                                        <Phone size={14} className="text-success flex-shrink-0" />
+                                                        <span>{staff.phone || "No phone updated"}</span>
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <div className="d-flex flex-column gap-2 text-muted small">
-                                                <div className="d-flex align-items-center gap-2 min-w-0">
-                                                    <Mail size={14} className="text-secondary flex-shrink-0" />
-                                                    <span className="text-truncate">{staff.email}</span>
-                                                </div>
-                                                <div className="d-flex align-items-center gap-2">
-                                                    <Phone size={14} className="text-secondary flex-shrink-0" />
-                                                    <span>{staff.phone || "No phone updated"}</span>
-                                                </div>
+                                            <div className="d-flex gap-2 pt-2 border-top">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-sm btn-soft-primary flex-fill d-flex align-items-center justify-content-center gap-1 py-2"
+                                                    onClick={() => openEditStaffModal(staff)}
+                                                >
+                                                    <Pencil size={14} /> Edit Staff
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-sm btn-soft-danger flex-fill d-flex align-items-center justify-content-center gap-1 py-2"
+                                                    onClick={() => openDeleteStaffModal(staff)}
+                                                >
+                                                    <Trash2 size={14} /> Delete Staff
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
@@ -712,6 +1051,112 @@ function AdminDashboard() {
                                     </button>
                                 </div>
                             </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal 1b: Edit Staff */}
+            {showEditStaffModal && editingStaff && (
+                <div className="modal d-block overflow-auto py-3" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
+                    <div className="modal-dialog modal-dialog-centered">
+                        <div className="modal-content rounded-4 border-0 shadow-lg p-2 p-sm-3">
+                            <div className="modal-header border-0 pb-0">
+                                <h5 className="modal-title fw-bold text-dark d-flex align-items-center gap-2">
+                                    <Pencil size={18} className="text-primary" /> Edit Staff Member
+                                </h5>
+                                <button className="btn-close" onClick={() => setShowEditStaffModal(false)}></button>
+                            </div>
+                            <form onSubmit={handleUpdateStaff}>
+                                <div className="modal-body">
+                                    <div className="mb-3">
+                                        <label className="form-label small fw-semibold text-secondary">Full Name</label>
+                                        <input
+                                            type="text"
+                                            className="form-control-custom"
+                                            value={editStaffName}
+                                            onChange={e => setEditStaffName(e.target.value)}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label small fw-semibold text-secondary">Email Address</label>
+                                        <input
+                                            type="email"
+                                            className="form-control-custom"
+                                            value={editStaffEmail}
+                                            onChange={e => setEditStaffEmail(e.target.value)}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label small fw-semibold text-secondary">Phone Number</label>
+                                        <input
+                                            type="text"
+                                            className="form-control-custom"
+                                            placeholder="+1 555-0144"
+                                            value={editStaffPhone}
+                                            onChange={e => setEditStaffPhone(e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label small fw-semibold text-secondary">New Password (Optional)</label>
+                                        <input
+                                            type="password"
+                                            className="form-control-custom"
+                                            placeholder="Leave blank to keep existing password"
+                                            value={editStaffPass}
+                                            onChange={e => setEditStaffPass(e.target.value)}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="modal-footer border-0 pt-0 flex-wrap gap-2">
+                                    <button type="button" className="btn btn-outline-custom" onClick={() => setShowEditStaffModal(false)}>
+                                        Cancel
+                                    </button>
+                                    <button type="submit" className="btn btn-primary-custom" disabled={savingStaff}>
+                                        {savingStaff ? "Saving..." : "Save Changes"}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal 1c: Delete Staff Confirmation */}
+            {showDeleteStaffModal && deletingStaff && (
+                <div className="modal d-block overflow-auto py-3" style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", backdropFilter: "blur(4px)" }}>
+                    <div className="modal-dialog modal-dialog-centered">
+                        <div className="modal-content rounded-4 border-0 shadow-lg p-2 p-sm-3">
+                            <div className="modal-header border-0 pb-0">
+                                <h5 className="modal-title fw-bold text-danger d-flex align-items-center gap-2">
+                                    <AlertTriangle size={20} /> Delete Staff Member
+                                </h5>
+                                <button className="btn-close" onClick={() => setShowDeleteStaffModal(false)}></button>
+                            </div>
+                            <div className="modal-body">
+                                <p className="text-secondary mb-2">
+                                    Are you sure you want to delete <strong className="text-dark">{deletingStaff.name}</strong>?
+                                </p>
+                                <div className="p-3 rounded-3 bg-light border small text-muted">
+                                    <div><strong>Email:</strong> {deletingStaff.email}</div>
+                                    <div className="mt-1">Any complaints currently in <strong>Assigned</strong> status for this staff member will be moved back to <strong>Pending</strong>.</div>
+                                </div>
+                            </div>
+                            <div className="modal-footer border-0 pt-0 flex-wrap gap-2">
+                                <button type="button" className="btn btn-outline-custom" onClick={() => setShowDeleteStaffModal(false)}>
+                                    Cancel
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn btn-danger fw-semibold rounded-3 px-3 d-flex align-items-center gap-2"
+                                    onClick={handleDeleteStaff}
+                                    disabled={deletingInProgress}
+                                >
+                                    <Trash2 size={15} /> {deletingInProgress ? "Deleting..." : "Delete Staff Member"}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>

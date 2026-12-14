@@ -2,7 +2,9 @@ const express = require("express");
 
 const {
     getAllStaff,
-    createStaff
+    createStaff,
+    updateStaff,
+    deleteStaff
 } = require("../controllers/staffController");
 
 const {
@@ -28,6 +30,24 @@ router.post(
     protect,
     authorizeRoles("admin"),
     createStaff
+);
+
+
+// Admin can update staff
+router.put(
+    "/:id",
+    protect,
+    authorizeRoles("admin"),
+    updateStaff
+);
+
+
+// Admin can delete staff
+router.delete(
+    "/:id",
+    protect,
+    authorizeRoles("admin"),
+    deleteStaff
 );
 
 

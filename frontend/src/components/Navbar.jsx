@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { ShieldAlert, LogOut, User as UserIcon, LayoutDashboard, FileText, PlusCircle, Users, CheckSquare, Menu, X } from "lucide-react";
 
-function Navbar({ activeTab }) {
+function Navbar({ activeTab, onDashboardClick, isSidebarOpen }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const navigate = useNavigate();
     const user = JSON.parse(localStorage.getItem("user") || "{}");
@@ -39,13 +39,25 @@ function Navbar({ activeTab }) {
 
                 {/* Desktop Navigation links depending on role */}
                 <div className="d-none d-md-flex align-items-center gap-2">
-                    <Link
-                        to={getDashboardPath()}
-                        className={`btn btn-sm ${activeTab === 'dashboard' ? 'btn-primary-custom' : 'btn-outline-custom text-white border-secondary'}`}
-                    >
-                        <LayoutDashboard size={16} />
-                        Dashboard
-                    </Link>
+                    {onDashboardClick ? (
+                        <button
+                            type="button"
+                            onClick={onDashboardClick}
+                            className={`btn btn-sm ${isSidebarOpen ? 'btn-primary-custom' : 'btn-outline-custom text-white border-secondary'}`}
+                            aria-expanded={isSidebarOpen}
+                        >
+                            <LayoutDashboard size={16} />
+                            Dashboard
+                        </button>
+                    ) : (
+                        <Link
+                            to={getDashboardPath()}
+                            className={`btn btn-sm ${activeTab === 'dashboard' ? 'btn-primary-custom' : 'btn-outline-custom text-white border-secondary'}`}
+                        >
+                            <LayoutDashboard size={16} />
+                            Dashboard
+                        </Link>
+                    )}
 
                     {user.role === "student" && (
                         <>
@@ -132,14 +144,28 @@ function Navbar({ activeTab }) {
                     )}
 
                     <div className="d-grid gap-2">
-                        <Link
-                            to={getDashboardPath()}
-                            onClick={closeMenu}
-                            className={`btn btn-sm justify-content-start ${activeTab === 'dashboard' ? 'btn-primary-custom' : 'btn-outline-custom text-white border-secondary'}`}
-                        >
-                            <LayoutDashboard size={16} />
-                            Dashboard
-                        </Link>
+                        {onDashboardClick ? (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    closeMenu();
+                                    onDashboardClick();
+                                }}
+                                className={`btn btn-sm justify-content-start ${isSidebarOpen ? 'btn-primary-custom' : 'btn-outline-custom text-white border-secondary'}`}
+                            >
+                                <LayoutDashboard size={16} />
+                                Dashboard
+                            </button>
+                        ) : (
+                            <Link
+                                to={getDashboardPath()}
+                                onClick={closeMenu}
+                                className={`btn btn-sm justify-content-start ${activeTab === 'dashboard' ? 'btn-primary-custom' : 'btn-outline-custom text-white border-secondary'}`}
+                            >
+                                <LayoutDashboard size={16} />
+                                Dashboard
+                            </Link>
+                        )}
 
                         {user.role === "student" && (
                             <>
