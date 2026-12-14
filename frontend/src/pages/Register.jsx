@@ -61,25 +61,25 @@ function Register() {
             <div className="auth-shell animate-fade-in">
                 <aside className="auth-showcase">
                     <div>
-                        <div className="d-flex align-items-center gap-3 mb-4">
-                            <div className="brand-icon-box" style={{ width: "46px", height: "46px", borderRadius: "13px" }}>
-                                <ShieldAlert size={24} />
+                        <div className="d-flex align-items-center gap-3 mb-3">
+                            <div className="brand-icon-box" style={{ width: "42px", height: "42px", borderRadius: "12px" }}>
+                                <ShieldAlert size={22} />
                             </div>
                             <div>
                                 <div className="fw-bold fs-5 lh-1 text-white">EduGrievance</div>
-                                <span style={{ fontSize: "0.78rem", color: "#cbd5e1" }}>Student Grievance Portal</span>
+                                <span style={{ fontSize: "0.75rem", color: "#cbd5e1" }}>Student Grievance Portal</span>
                             </div>
                         </div>
 
-                        <h2 className="fw-bold mb-2" style={{ fontSize: "1.85rem", lineHeight: 1.2 }}>
+                        <h2 className="fw-bold mb-2" style={{ fontSize: "clamp(1.45rem, 2.2vw, 1.75rem)", lineHeight: 1.2 }}>
                             Create Your Student Portal Account
                         </h2>
-                        <p className="mb-4" style={{ color: "#cbd5e1", fontSize: "0.94rem" }}>
+                        <p className="mb-3" style={{ color: "#cbd5e1", fontSize: "0.88rem" }}>
                             Register once to log hostel, IT, lab, or campus facility issues and follow updates directly from your dashboard.
                         </p>
                     </div>
 
-                    <div className="d-flex flex-column gap-3">
+                    <div className="d-flex flex-column gap-2">
                         <div className="auth-feature-item">
                             <div className="auth-feature-icon">
                                 <Shield size={18} />
@@ -118,18 +118,18 @@ function Register() {
 
                 <div className="auth-card">
                     {/* Header */}
-                    <div className="text-center mb-3 mb-sm-4">
-                        <div className="d-inline-flex d-lg-none align-items-center justify-content-center brand-icon-box mb-3" style={{ width: "50px", height: "50px", borderRadius: "14px" }}>
-                            <ShieldAlert size={26} />
+                    <div className="text-center mb-3">
+                        <div className="d-inline-flex d-lg-none align-items-center justify-content-center brand-icon-box mb-2" style={{ width: "44px", height: "44px", borderRadius: "12px" }}>
+                            <ShieldAlert size={22} />
                         </div>
-                        <h3 className="fw-bold text-dark mb-1">Student Registration</h3>
+                        <h3 className="fw-bold text-dark mb-1" style={{ fontSize: "clamp(1.3rem, 2.5vw, 1.55rem)" }}>Student Registration</h3>
                         <p className="text-muted small mb-0">Create your account to submit and track college complaints</p>
                     </div>
 
                     <form onSubmit={handleRegister}>
                         {/* Full Name */}
-                        <div className="mb-3 text-start">
-                            <label className="form-label small fw-semibold text-secondary">Full Name</label>
+                        <div className="mb-2 text-start">
+                            <label className="form-label small fw-semibold text-secondary mb-1">Full Name</label>
                             <div className="position-relative">
                                 <input
                                     type="text"
@@ -144,8 +144,8 @@ function Register() {
                         </div>
 
                         {/* Email */}
-                        <div className="mb-3 text-start">
-                            <label className="form-label small fw-semibold text-secondary">College Email</label>
+                        <div className="mb-2 text-start">
+                            <label className="form-label small fw-semibold text-secondary mb-1">College Email</label>
                             <div className="position-relative">
                                 <input
                                     type="email"
@@ -160,8 +160,8 @@ function Register() {
                         </div>
 
                         {/* Phone */}
-                        <div className="mb-3 text-start">
-                            <label className="form-label small fw-semibold text-secondary">Phone Number (Optional)</label>
+                        <div className="mb-2 text-start">
+                            <label className="form-label small fw-semibold text-secondary mb-1">Phone Number (Optional)</label>
                             <div className="position-relative">
                                 <input
                                     type="tel"
@@ -175,8 +175,8 @@ function Register() {
                         </div>
 
                         {/* Password */}
-                        <div className="mb-4 text-start">
-                            <label className="form-label small fw-semibold text-secondary">Password</label>
+                        <div className="mb-3 text-start">
+                            <label className="form-label small fw-semibold text-secondary mb-1">Password</label>
                             <div className="position-relative">
                                 <input
                                     type="password"

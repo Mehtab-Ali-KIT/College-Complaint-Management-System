@@ -1,6 +1,8 @@
 const Assignment = require("../models/Assignment");
 const Complaint = require("../models/Complaint");
 const User = require("../models/User");
+const Notification = require("../models/Notification");
+const { sendComplaintAssignedToStaff } = require("../utils/emailService");
 
 // ASSIGN COMPLAINT TO STAFF
 const assignComplaint = async (req, res) => {
@@ -16,7 +18,9 @@ const assignComplaint = async (req, res) => {
         }
 
         // Check complaint
-        const complaint = await Complaint.findById(complaintId);
+        const complaint = await Complaint.findById(complaintId)
+            .populate("student", "name email")
+            .populate("category", "name");
 
         if (!complaint) {
             return res.status(404).json({
@@ -70,6 +74,27 @@ const assignComplaint = async (req, res) => {
             .populate("complaint")
             .populate("assignedTo", "name email phone")
             .populate("assignedBy", "name email");
+
+        // Notify assigned staff member in-app and via Gmail
+        try {
+            await Notification.create({
+                user: staff._id,
+                title: `New Assignment: ${complaint.complaintId}`,
+                message: `You have been assigned "${complaint.subject}".`,
+                type: "Assignment"
+            });
+
+            await sendComplaintAssignedToStaff({
+                complaint,
+                staff,
+                student: complaint.student,
+                categoryName: complaint.category?.name || "General",
+                assignedBy: populatedAssignment?.assignedBy,
+                remarks: assignment.remarks
+            });
+        } catch (notifyErr) {
+            console.error("ASSIGNMENT NOTIFICATION ERROR:", notifyErr.message);
+        }
 
         res.status(200).json({
             success: true,

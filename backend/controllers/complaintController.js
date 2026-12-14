@@ -1,6 +1,13 @@
 const Complaint = require("../models/Complaint");
 const Assignment = require("../models/Assignment");
 const Feedback = require("../models/Feedback");
+const User = require("../models/User");
+const Category = require("../models/Category");
+const Notification = require("../models/Notification");
+const {
+    sendComplaintFiledToAdmin,
+    sendComplaintResolvedToStudent
+} = require("../utils/emailService");
 
 // CREATE COMPLAINT
 const createComplaint = async (req, res) => {
@@ -35,6 +42,35 @@ const createComplaint = async (req, res) => {
             priority: priority || "Medium",
             status: "Pending"
         });
+
+        // Notify admins in-app and via Gmail (non-blocking if email fails)
+        try {
+            const [studentUser, categoryDoc, admins] = await Promise.all([
+                User.findById(req.user.id).select("name email"),
+                Category.findById(category).select("name"),
+                User.find({ role: "admin" }).select("_id email")
+            ]);
+
+            if (admins.length > 0) {
+                await Notification.insertMany(
+                    admins.map((admin) => ({
+                        user: admin._id,
+                        title: `New Complaint: ${complaint.complaintId}`,
+                        message: `${studentUser?.name || "A student"} filed "${complaint.subject}"`,
+                        type: "Complaint"
+                    }))
+                );
+            }
+
+            await sendComplaintFiledToAdmin({
+                complaint,
+                student: studentUser,
+                categoryName: categoryDoc?.name || "General",
+                adminEmails: admins.map((a) => a.email)
+            });
+        } catch (notifyErr) {
+            console.error("CREATE COMPLAINT NOTIFICATION ERROR:", notifyErr.message);
+        }
 
         res.status(201).json({
             success: true,
@@ -181,8 +217,10 @@ const updateComplaintStatus = async (req, res) => {
             });
         }
 
-        // Find complaint
-        const complaint = await Complaint.findById(req.params.id);
+        // Find complaint with student & category info for notification
+        const complaint = await Complaint.findById(req.params.id)
+            .populate("student", "name email")
+            .populate("category", "name");
 
         if (!complaint) {
             return res.status(404).json({
@@ -190,6 +228,8 @@ const updateComplaintStatus = async (req, res) => {
                 message: "Complaint not found"
             });
         }
+
+        const previousStatus = complaint.status;
 
         // Update status & resolution notes
         complaint.status = status;
@@ -207,6 +247,27 @@ const updateComplaintStatus = async (req, res) => {
         }
 
         await complaint.save();
+
+        // Send email + in-app notification to student when complaint is resolved
+        if (status === "Resolved" && previousStatus !== "Resolved" && complaint.student) {
+            try {
+                await Notification.create({
+                    user: complaint.student._id,
+                    title: `Complaint Resolved: ${complaint.complaintId}`,
+                    message: `Your complaint "${complaint.subject}" has been resolved.`,
+                    type: "Status"
+                });
+
+                await sendComplaintResolvedToStudent({
+                    complaint,
+                    student: complaint.student,
+                    categoryName: complaint.category?.name || "General",
+                    resolutionNotes: complaint.resolutionNotes
+                });
+            } catch (notifyErr) {
+                console.error("RESOLVED NOTIFICATION ERROR:", notifyErr.message);
+            }
+        }
 
         res.status(200).json({
             success: true,
